@@ -1,0 +1,55 @@
+diff --git a/app/src/main/java/com/meshcentral/agent/MainActivity.kt b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+index ab5b595..e0bcf3d 100644
+--- a/app/src/main/java/com/meshcentral/agent/MainActivity.kt
++++ b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+@@ -31,11 +31,15 @@ import android.util.Log
+ import android.view.Gravity
+ import android.view.Menu
+ import android.view.MenuItem
++import android.view.View
+ import android.widget.EditText
+ import android.widget.Toast
+ import androidx.appcompat.app.AppCompatActivity
+ import androidx.core.app.ActivityCompat
+ import androidx.core.content.ContextCompat
++import androidx.core.view.ViewCompat
++import androidx.core.view.WindowCompat
++import androidx.core.view.WindowInsetsCompat
+ import androidx.preference.PreferenceManager
+ import com.google.firebase.messaging.FirebaseMessaging
+ import org.json.JSONObject
+@@ -146,6 +150,13 @@ class MainActivity : AppCompatActivity() {
+ 
+         super.onCreate(savedInstanceState)
+         setContentView(R.layout.activity_main)
++        WindowCompat.setDecorFitsSystemWindows(window, false)
++        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.app_root)) { root, insets ->
++            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
++            root.setPadding(bars.left, 0, bars.right, bars.bottom)
++            findViewById<View>(R.id.app_bar).setPadding(0, bars.top, 0, 0)
++            WindowInsetsCompat.CONSUMED
++        }
+ 
+         //var toolbar = g_mainActivity?.findViewById<androidx.appcompat.widget.Toolbar>(R.id.toolbar)
+         setSupportActionBar(findViewById(R.id.toolbar))
+diff --git a/app/src/main/res/layout/activity_main.xml b/app/src/main/res/layout/activity_main.xml
+index cf67a59..ab28770 100644
+--- a/app/src/main/res/layout/activity_main.xml
++++ b/app/src/main/res/layout/activity_main.xml
+@@ -3,13 +3,16 @@
+     xmlns:android="http://schemas.android.com/apk/res/android"
+     xmlns:app="http://schemas.android.com/apk/res-auto"
+     xmlns:tools="http://schemas.android.com/tools"
++    android:id="@+id/app_root"
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
+     tools:context=".MainActivity">
+ 
+     <com.google.android.material.appbar.AppBarLayout
++        android:id="@+id/app_bar"
+         android:layout_height="wrap_content"
+         android:layout_width="match_parent"
++        android:background="?attr/colorPrimaryVariant"
+         android:theme="@style/Theme.MeshCentralAgent.AppBarOverlay">
+ 
+         <androidx.appcompat.widget.Toolbar

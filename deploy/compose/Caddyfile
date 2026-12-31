@@ -1,0 +1,54 @@
+{$PANEL_HOST} {
+	reverse_proxy oauth2-proxy:4180
+}
+
+{$DEVICES_HOST} {
+	@relay_with_password {
+		path /meshrelay.ashx
+		header X-MeshAuth *
+	}
+	handle @relay_with_password {
+		respond 403
+	}
+
+	@relay_with_user {
+		path /meshrelay.ashx
+		query user=*
+	}
+	handle @relay_with_user {
+		respond 403
+	}
+
+	@agents path /agent.ashx /meshrelay.ashx /agenttransfer.ashx /agentdownload.ashx
+	handle @agents {
+		reverse_proxy meshcentral:4431
+	}
+
+	@agent_updates {
+		path /meshagents
+		query auth=*
+	}
+	handle @agent_updates {
+		reverse_proxy meshcentral:4431
+	}
+
+	@device_file_socket {
+		path /devicefile.ashx
+		header Upgrade websocket
+	}
+	handle @device_file_socket {
+		reverse_proxy meshcentral:4431
+	}
+
+	@health {
+		method GET
+		path /health.ashx
+	}
+	handle @health {
+		reverse_proxy meshcentral:4430
+	}
+
+	handle {
+		respond "The device console is closed. Use the IT support panel." 403
+	}
+}

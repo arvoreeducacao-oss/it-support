@@ -1,0 +1,25 @@
+diff --git a/app/src/main/java/com/meshcentral/agent/MainActivity.kt b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+index db924f7..f89cdb7 100644
+--- a/app/src/main/java/com/meshcentral/agent/MainActivity.kt
++++ b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+@@ -369,6 +369,7 @@ class MainActivity : AppCompatActivity() {
+ 
+     fun setMeshServerLink(x: String?) {
+         if ((serverLink == x) || (hardCodedServerLink != null)) return
++        if ((x != null) && !ServerPin.allowsLink(x)) return
+         if (meshAgent != null) { // Stop the agent
+             meshAgent?.Stop()
+             meshAgent = null
+diff --git a/app/src/main/java/com/meshcentral/agent/ProtocolValidation.kt b/app/src/main/java/com/meshcentral/agent/ProtocolValidation.kt
+index f786fee..5b4aecc 100644
+--- a/app/src/main/java/com/meshcentral/agent/ProtocolValidation.kt
++++ b/app/src/main/java/com/meshcentral/agent/ProtocolValidation.kt
+@@ -3,7 +3,7 @@ package com.meshcentral.agent
+ import java.io.File
+ 
+ internal fun isMeshServerLinkValid(value: String): Boolean {
+-    if (!value.startsWith("mc://")) return false
++    if (!value.startsWith("mc://") || !ServerPin.allowsLink(value)) return false
+ 
+     val parts = value.split(',')
+     return parts.size >= 3 &&

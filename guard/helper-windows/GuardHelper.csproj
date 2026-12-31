@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GuardName Condition="'$(GuardName)' == ''">IT Support Guard</GuardName>
+    <GuardProduct Condition="'$(GuardProduct)' == ''">IT Support</GuardProduct>
+    <GuardCompany Condition="'$(GuardCompany)' == ''">IT Support</GuardCompany>
+    <GuardApprovalKeyName Condition="'$(GuardApprovalKeyName)' == ''">$(GuardName.Replace(' ', ''))Approval</GuardApprovalKeyName>
+    <GuardPipeName Condition="'$(GuardPipeName)' == ''">$(GuardName.ToLowerInvariant().Replace(' ', '-'))-helper</GuardPipeName>
+    <GuardIndicatorName>$(GuardName.Replace(' ', ''))Indicator</GuardIndicatorName>
+    <GuardManifest Condition="'$(GuardManifest)' == ''">app.manifest</GuardManifest>
+  </PropertyGroup>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.22621.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Guard.Helper</RootNamespace>
+    <AssemblyName>guard-helper</AssemblyName>
+    <Product>$(GuardProduct)</Product>
+    <AssemblyTitle>$(GuardProduct)</AssemblyTitle>
+    <Company>$(GuardCompany)</Company>
+    <Version>$(GuardVersion)</Version>
+    <ApplicationManifest>$(GuardManifest)</ApplicationManifest>
+    <NoWarn>$(NoWarn);WPF0001;CA2255</NoWarn>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <StartupHookSupport>false</StartupHookSupport>
+    <SatelliteResourceLanguages>pt-BR</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GuardVersion)' == ''">
+    <Version>0.1.1</Version>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(GuardIcon)' != ''">
+    <ApplicationIcon>$(GuardIcon)</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="GuardProduct" Value="$(GuardProduct)" />
+    <AssemblyMetadata Include="GuardApprovalKeyName" Value="$(GuardApprovalKeyName)" />
+    <AssemblyMetadata Include="GuardPipeName" Value="$(GuardPipeName)" />
+    <AssemblyMetadata Include="GuardIndicatorName" Value="$(GuardIndicatorName)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GuardIcon)' != ''">
+    <Content Include="$(GuardIcon)" Link="app.ico" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

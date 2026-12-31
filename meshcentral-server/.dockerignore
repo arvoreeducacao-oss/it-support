@@ -1,0 +1,5 @@
+node_modules
+meshcentral-data
+meshcentral-files
+meshcentral-backups
+*.log

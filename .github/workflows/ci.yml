@@ -1,0 +1,135 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: |
+            agent/pnpm-lock.yaml
+            panel/pnpm-lock.yaml
+
+      - name: Install the agent
+        working-directory: agent
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check the agent
+        working-directory: agent
+        run: pnpm typecheck
+
+      - name: Test the agent
+        working-directory: agent
+        run: pnpm test
+
+      - name: Install the panel
+        working-directory: panel
+        run: pnpm install --frozen-lockfile
+
+      - name: Type check the panel
+        working-directory: panel
+        run: pnpm typecheck
+
+      - name: Test the panel
+        working-directory: panel
+        run: pnpm test
+
+      - name: Build the panel
+        working-directory: panel
+        run: pnpm build
+
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Take the commands from the README
+        run: |
+          sed -n '/^## Run it/,/^## License/p' source/README.md | sed -n '/^```sh/,/^```/p' | sed '/^```/d' > run-it.sh
+          sed -i "s#git clone https://github.com/[^ ]*#git clone $GITHUB_WORKSPACE/source it-support#" run-it.sh
+          cat run-it.sh
+          grep -q 'pnpm demo' run-it.sh
+
+      - name: Run them and open the demo
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -e run-it.sh > demo.log 2>&1 &
+          demo=$!
+          until curl -fs -o /dev/null http://localhost:8080; do
+            kill -0 "$demo" || { cat demo.log; exit 1; }
+            sleep 2
+          done
+          google-chrome --headless=new --disable-gpu --virtual-time-budget=15000 --dump-dom http://localhost:8080/devices > page.html
+          tail -5 demo.log
+          grep -q 'Fatima Al-Sayed' page.html || { cat demo.log page.html; exit 1; }
+
+  images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Take the base images from mirror.gcr.io
+        id: bases
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            echo 'contexts<<EOF'
+            sed -n 's#^FROM \(public\.ecr\.aws/docker/library/[^ ]*\).*#\1#p' agent/Dockerfile meshcentral-server/Dockerfile | sort -u |
+              while read -r image; do echo "$image=docker-image://mirror.gcr.io/library/${image#public.ecr.aws/docker/library/}"; done
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Build the MeshCentral server image
+        uses: docker/build-push-action@v6
+        with:
+          context: meshcentral-server
+          file: meshcentral-server/Dockerfile
+          build-contexts: ${{ steps.bases.outputs.contexts }}
+          push: false
+          cache-from: type=gha,scope=meshcentral
+          cache-to: type=gha,scope=meshcentral,mode=max
+
+      - name: Build the agent and panel image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: agent/Dockerfile
+          build-contexts: ${{ steps.bases.outputs.contexts }}
+          push: false
+          cache-from: type=gha,scope=agent
+          cache-to: type=gha,scope=agent,mode=max

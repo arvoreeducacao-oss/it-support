@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "WebAuthn test vectors signed with throwaway keys that make-vectors.js generates and discards"
+paths = ['''guard/internal/signedgrant/testdata/vectors\.json''']

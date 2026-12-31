@@ -1,0 +1,109 @@
+diff --git a/app/src/main/java/com/meshcentral/agent/MainActivity.kt b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+index d86b655..ab5b595 100644
+--- a/app/src/main/java/com/meshcentral/agent/MainActivity.kt
++++ b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+@@ -414,7 +414,7 @@ class MainActivity : AppCompatActivity() {
+             alert = null
+         }
+         val builder = AlertDialog.Builder(this)
+-        builder.setTitle("MeshCentral Server")
++        builder.setTitle(R.string.pairing_title)
+         builder.setMessage(getString(R.string.clear_server_setup))
+         builder.setPositiveButton(android.R.string.ok) { _, _ ->
+             this.setMeshServerLink(null)
+@@ -655,7 +655,7 @@ class MainActivity : AppCompatActivity() {
+         }
+ 
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+-            notificationChannel = NotificationChannel(getString(R.string.default_notification_channel_id), "MeshCentral Agent Channel", NotificationManager.IMPORTANCE_DEFAULT)
++            notificationChannel = NotificationChannel(getString(R.string.default_notification_channel_id), getString(R.string.support_notices_channel), NotificationManager.IMPORTANCE_DEFAULT)
+             notificationChannel.lightColor = Color.BLUE
+             notificationChannel.enableVibration(true)
+             notificationManager.createNotificationChannel(notificationChannel)
+diff --git a/app/src/main/java/com/meshcentral/agent/MainFragment.kt b/app/src/main/java/com/meshcentral/agent/MainFragment.kt
+index c6e4735..16b546e 100644
+--- a/app/src/main/java/com/meshcentral/agent/MainFragment.kt
++++ b/app/src/main/java/com/meshcentral/agent/MainFragment.kt
+@@ -179,7 +179,7 @@ class MainFragment : Fragment() {
+                 var serverImage : Bitmap? = null
+                 try {
+                     if (userSessions.size > 1) {
+-                        serverNameTitle = "${userSessions.size} users have sessions."
++                        serverNameTitle = getString(R.string.support_sessions, userSessions.size)
+                     } else if (userSessions.size == 1) {
+                         val useridsplit: List<String> = userSessions[0].split("/");
+                         val userid = useridsplit[0] + "/" + useridsplit[1] + "/" + useridsplit[2]
+@@ -322,8 +322,8 @@ class MainFragment : Fragment() {
+ 
+     fun confirmServerSetup(x: String) {
+         val builder = AlertDialog.Builder(activity)
+-        builder.setTitle("MeshCentral Server")
+-        builder.setMessage("Setup to: ${getServerHost(x)}?")
++        builder.setTitle(R.string.pairing_title)
++        builder.setMessage(getString(R.string.setup_message, getServerHost(x)))
+         builder.setPositiveButton(android.R.string.ok) { _, _ ->
+             (activity as MainActivity).setMeshServerLink(x)
+             (activity as MainActivity).intent.removeExtra("key");
+diff --git a/app/src/main/java/com/meshcentral/agent/MeshAgent.kt b/app/src/main/java/com/meshcentral/agent/MeshAgent.kt
+index 30145d8..05694ab 100644
+--- a/app/src/main/java/com/meshcentral/agent/MeshAgent.kt
++++ b/app/src/main/java/com/meshcentral/agent/MeshAgent.kt
+@@ -759,7 +759,7 @@ class MeshAgent(parent: MainActivity, host: String, certHash: String, devGroupId
+                     logServerEventEx(18, alertArgs, "Displaying message box, title=" + splitCmd[2] + ", message=" + splitCmd[1], jsoncmd);
+ 
+                     // Show the alert
+-                    parent.showAlertMessage("Alert", splitCmd[1])
++                    parent.showAlertMessage(parent.getString(R.string.support_notice_title), splitCmd[1])
+                     r = "Ok";
+                 } else if (splitCmd.size > 2) {
+                     // Event to the server
+diff --git a/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt b/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
+index b4c89ca..80d98e4 100644
+--- a/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
++++ b/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
+@@ -11,7 +11,6 @@ import androidx.core.util.Pair
+ object NotificationUtils {
+     const val NOTIFICATION_ID = 1337
+     private const val NOTIFICATION_CHANNEL_ID = "com.meshcentral.agent.app"
+-    private const val NOTIFICATION_CHANNEL_NAME = "com.meshcentral.agent.app"
+     fun getNotification(context: Context): Pair<Int, Notification> {
+         NotificationUtils.createNotificationChannel(context)
+         val notification: Notification = NotificationUtils.createNotification(context)
+@@ -25,7 +24,7 @@ object NotificationUtils {
+         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+             val channel = NotificationChannel(
+                     NotificationUtils.NOTIFICATION_CHANNEL_ID,
+-                    NotificationUtils.NOTIFICATION_CHANNEL_NAME,
++                    context.getString(com.meshcentral.agent.R.string.screen_sharing_channel),
+                     NotificationManager.IMPORTANCE_LOW
+             )
+             channel.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+diff --git a/app/src/main/java/com/meshcentral/agent/ScannerFragment.kt b/app/src/main/java/com/meshcentral/agent/ScannerFragment.kt
+index 5b1bd24..3df8a9d 100644
+--- a/app/src/main/java/com/meshcentral/agent/ScannerFragment.kt
++++ b/app/src/main/java/com/meshcentral/agent/ScannerFragment.kt
+@@ -149,7 +149,7 @@ class ScannerFragment : Fragment(), PermissionListener {
+             alert = null
+         }
+         val builder = AlertDialog.Builder(activity)
+-        builder.setTitle("MeshCentral Server")
++        builder.setTitle(R.string.pairing_title)
+         builder.setMessage(getString(R.string.setup_message, getServerHost(x)))
+         builder.setPositiveButton(android.R.string.ok) { _, _ ->
+             visibleScreen = 1
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index d8926ea..3004001 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -27,6 +27,11 @@
+     <string name="default_notification_channel_id">default</string>
+     <string name="accept">Accept</string>
+     <string name="reject">Reject</string>
++    <string name="pairing_title">Support pairing</string>
++    <string name="support_sessions">%1$d people from support are connected</string>
++    <string name="support_notice_title">Message from support</string>
++    <string name="support_notices_channel">Support messages</string>
++    <string name="screen_sharing_channel">Screen sharing</string>
+     <string name="authCode">------</string>
+     <string name="settings">Settings</string>
+ 

@@ -1,0 +1,56 @@
+diff --git a/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt b/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
+index 80d98e4..3b9e8ec 100644
+--- a/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
++++ b/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
+@@ -3,9 +3,11 @@ import android.annotation.TargetApi
+ import android.app.Notification
+ import android.app.NotificationChannel
+ import android.app.NotificationManager
++import android.app.PendingIntent
+ import android.content.Context
+ import android.os.Build
+ import androidx.core.app.NotificationCompat
++import androidx.core.content.ContextCompat
+ import androidx.core.util.Pair
+ 
+ object NotificationUtils {
+@@ -42,6 +44,15 @@ object NotificationUtils {
+         builder.setCategory(Notification.CATEGORY_SERVICE)
+         builder.priority = NotificationCompat.PRIORITY_LOW
+         builder.setShowWhen(true)
++        builder.setColor(ContextCompat.getColor(context, com.meshcentral.agent.R.color.support_icon_background))
++        builder.setColorized(true)
++        val stopSharing = PendingIntent.getService(
++                context,
++                0,
++                ScreenCaptureService.getStopIntent(context),
++                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
++        )
++        builder.addAction(com.meshcentral.agent.R.drawable.support_icon_small, context.getString(com.meshcentral.agent.R.string.stop_sharing), stopSharing)
+         return builder.build()
+     }
+ }
+diff --git a/app/src/main/java/com/meshcentral/agent/ScreenCaptureService.kt b/app/src/main/java/com/meshcentral/agent/ScreenCaptureService.kt
+index 0c4494f..d01de1a 100644
+--- a/app/src/main/java/com/meshcentral/agent/ScreenCaptureService.kt
++++ b/app/src/main/java/com/meshcentral/agent/ScreenCaptureService.kt
+@@ -382,6 +382,7 @@ class ScreenCaptureService : Service() {
+         } else if (ScreenCaptureService.Companion.isStopCommand(intent)) {
+             stopProjection()
+             stopSelf()
++            meshAgent?.tunnels?.filter { it.usage == 2 }?.forEach { it.stopSocket() }
+         } else {
+             stopSelf()
+         }
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 3004001..dd27a6c 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -23,6 +23,7 @@
+     <string name="meshcentral" translatable="false">MeshCentral</string>
+     <string name="sharescreen">Share Screen</string>
+     <string name="stopsharescreen">Stop Screen Sharing</string>
++    <string name="stop_sharing">Stop</string>
+     <string name="displaysharing">Display is being shared</string>
+     <string name="default_notification_channel_id">default</string>
+     <string name="accept">Accept</string>

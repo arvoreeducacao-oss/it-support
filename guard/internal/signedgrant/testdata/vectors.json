@@ -1,0 +1,1057 @@
+{
+  "origin": "https://it.example.com",
+  "rpId": "it.example.com",
+  "now": 1793361600,
+  "node": "node//pc-one",
+  "rootKeys": [
+    {
+      "credentialId": "j7U1VQ5nABIowblISD78fQ",
+      "owner": "rosa@example.com",
+      "jwk": {
+        "kty": "EC",
+        "x": "RLdOCDG8hL_OZmMZjIzv3PxRRXdl2I081oV6eqlwTNc",
+        "y": "FbmYvmtQTNRpTmH4tovh9-k4vTmIhDKR-Z9io-slT98",
+        "crv": "P-256"
+      }
+    },
+    {
+      "credentialId": "GfDUXEntKUn09815MxR70g",
+      "owner": "rosa@example.com",
+      "jwk": {
+        "kty": "RSA",
+        "n": "3q8hlLZoJpnx2bOoDHgqEsFwE7cH6haZGm0MANXz4hEnTesaIHqoEArPoRLurOhIyBeSW-1R_6SZvXF6Hxz3tHoyqxMXj3BBYYAjphYmhAqU6Cq_KKOHO3i1UoJEatSgJeXF9V-4DGhAJqtcgGER54fGO__kUveLt6-g9DHTtkQRHyeutoaP03PSM0dx5QwdsgN05AwhH2UYZez7f6QHineKGfzBpBujSzVpq9shsuT5tXd75Nvun4WJTp-FmvFx4MbnBxdtprPVGrSVmaISc0bFmNcz99fMB370574m0T8l120M26IgmflheToOSmjpYrq8_Airt-jE7w4UdMIAzw",
+        "e": "AQAB"
+      }
+    },
+    {
+      "credentialId": "Xoz2GPMX0wz3XVm920kkgQ",
+      "owner": "rosa@example.com",
+      "jwk": {
+        "crv": "Ed25519",
+        "x": "sOi5RqpRGrT89w90IFeGa1M6K-xlft8OifwEIO0ij10",
+        "kty": "OKP"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "name": "a valid ES256 root device grant",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"bai-3LgODou_Yqa0s_sX0g\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSWZHODRTRFE1WmkxQS1nejFvQ05VTHF3R2h3Q3FyV3lTel83bWhNZi1qVSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIDRhHcP70EDMJTZ4LH0KjZyUFwANx9cc5xY4ARuNR_WnAiBqsBMdTvDMqcJIbANGvYxdTUKKdiiL-TRgHEP0eAxZhg"
+      },
+      "keys": [],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "a valid RS256 root device grant",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"GfDUXEntKUn09815MxR70g\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"aI9DxQ9qToP3OqEV9_MX1g\"}",
+        "credentialId": "GfDUXEntKUn09815MxR70g",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaVoyMXFnRmFzWXJ3OV9jbi0zM2ttd3Y2REhyTno1QWRHQkhJcTN2eVdxZyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "TVLGPO99Czn0gVO9u_uJtOZouQMHjAn8GcXY_9YdtPR8K_r2O-mU4OyPv4VrzANZgJUefenR9g2EQPSKDfv_yAhXIPiPsLstse9626rbrxpbw6UpACMch0eAnDekeFyG3bitxcY5M4-jMUIBjDUOvLjdqyrZ6RmJGvszU2GI8K6NtC6_tFxX904zSdXxrJtWpcg78KgCH44cD7ko5JtrhsfNsJTG2sjAJOPgj5sjlkAaCQ7qUVzLbb_yFpq8tGEZ6KW75tlgGcMEpqN8BeLGQMjxaAZ_wrhjj-EXGDvF4xhJKo4d_D72mbFI1mgRkMkDT97oE53rP7Rpg6fJ41j0SA"
+      },
+      "keys": [],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "a valid EdDSA root device grant",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"Xoz2GPMX0wz3XVm920kkgQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"D76MEPck3PR4PKIPsGyBIg\"}",
+        "credentialId": "Xoz2GPMX0wz3XVm920kkgQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTlJDUms2ZGlOY2t0cmNoSy1fVGtNYjk2YjlxMDRIQVg2d05feDM1b0RsTSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "EqayTOw_FXA9aJ2lrowd9hChOzQdgFBWwckT4x5ur252aNRcy-t3WeBJyCpbAdj1kJQNntwE8ixV573NLtYfDw"
+      },
+      "keys": [],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "a valid screen grant",
+      "scope": "screen",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"screen\",\"detail\":\"diagnose\",\"exp\":1793361720,\"nonce\":\"FPuOB6lw5yqC7lgLot11Qg\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiNTNhc1dPRWlzVk01UEJaNXlfMlV4MjhFVjdnMWNkc3lfZVpjQThPU2cyZyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIA_jcsAU3sGPM0qO8PwMGX-sLGq1bMKooi-H3zyuVvQfAiBgUiXSefEiZ4bp6S5SGK_0u7GqYxNsIj_LXwOk3wm7LQ"
+      },
+      "keys": [],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "a grant signed from another origin",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"Px0Lxmo2M5UtaP1Dh736Dw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoicmpORHBuamFXNVkyLVkyRjRVZzl0OF9BeE41T2NQeVJ6TGRfdmwySF9ISSIsIm9yaWdpbiI6Imh0dHBzOi8vZXZpbC5leGFtcGxlIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ",
+        "signature": "MEYCIQCzWcGnHMc1ubRo0kUpOVUsmm6YTutbs6GhgVx5uOV-wQIhALYYdOH-JCPUTT4v113yAI1og2jqEohNd9ClZoDRBRF3"
+      },
+      "keys": [],
+      "expect": "the assertion comes from another origin",
+      "dropped": []
+    },
+    {
+      "name": "a grant for another relying party",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"_WCiKcs3NekTK0O2_Jb7eg\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "nBgN4M1pnueIl8R8_bPn7h11kG4xt3RqR0fepTaQmDcFAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiR2JteERBVEltczBBVjB5all0alUwRzBzMlJkZkFRQ1E4SlhjS2psN3otOCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIB0LUta4CZtrpsakmVVu_yBGS9TYECmkC2yDzVwqJmvFAiBME3OWXGYDQOaPTKALarLGM2LolHMaugINQlMtwGfTKA"
+      },
+      "keys": [],
+      "expect": "the assertion is for another relying party",
+      "dropped": []
+    },
+    {
+      "name": "a grant without user verification",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"m3vFu8QaDv00PyJVNu9_Yw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4BAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSUp2dEF6TkxMWlkxdDdrd0wyY0x4bG1NWlJuNmVJR1NkbEtYMU9jb2NLVSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQCIKBrBcg6FT1UVsi5nOu74z87DM5Jky3ElreZ-UGvDUgIhALOt5yWOW3lF4SjpMr3cB4O2B0RBWdp2D905dVL0gRki"
+      },
+      "keys": [],
+      "expect": "the authenticator did not verify the user",
+      "dropped": []
+    },
+    {
+      "name": "a grant without user presence",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"gPMcHzxyjUaYjJv4gzfXAA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4EAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoia1pjZGh5R0hIb3I5cHFXclh3SEs4aEVXLXlTUF9mNEJtUHdCNjB1WkxuWSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIA-QgYL3fzbqM-fB3Ub1CaAXCFGATJrC3yaCaGMXJhUsAiEAtk0FhR2ism5Zogq69I6RJ1AnzpNUArPoWBihFRDF_pw"
+      },
+      "keys": [],
+      "expect": "the authenticator did not see the user present",
+      "dropped": []
+    },
+    {
+      "name": "a grant that is not a WebAuthn get",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"hZeTiLQV2ZsE1-mNFCunFA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoid2JwMkc3c09DVEJRWUt2ZTBlU2lzaWVPOGpZbnQyVUtRZ0hwb3pkcktFcyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIQCNdEMYMjy8aHEKgJiRVxG7qVj_HYPyyvLucEpo7o86hQIgAVjO_TDmLPviBBlPNPiBcsyUCEUSJiexgMpLlfDY6I8"
+      },
+      "keys": [],
+      "expect": "the assertion is not a WebAuthn get",
+      "dropped": []
+    },
+    {
+      "name": "an expired grant",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361600,\"nonce\":\"L_njrjxbgf6SENhBSsqRUQ\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZWVYNkxXRWZxbDRHVmlUMjVQNmlWV1pmMko5eGdkRWE0UTU3WFF6YnZpNCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIG9Y9Derpb1b4UJdzhwuEQJHu6-yfAy5-bJhb0tVTy4ZAiEAo5IeHqAoBqbs5Y-JiKbZkX8TssL9cHyaPHkMVMLcSRA"
+      },
+      "keys": [],
+      "expect": "the grant has expired",
+      "dropped": []
+    },
+    {
+      "name": "a device grant that lives longer than its scope",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793362501,\"nonce\":\"GHu1jU8yBQhCu1f1-4J-ww\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiX29VbjlyZmdaaFZzRzNoU0pabG5EZktjazJCNVE5UHlIVVk4UFdwMl9OYyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCICDhecRdHONJqIASZSWHR0GQeOLiPGDDNAVobvipimlBAiA65H85ZFa9PVbBOsgw5KDFs7_FqeMtFOoN2yW00GrfnA"
+      },
+      "keys": [],
+      "expect": "the grant lives longer than its scope allows",
+      "dropped": []
+    },
+    {
+      "name": "a screen grant that lives longer than its scope",
+      "scope": "screen",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"screen\",\"detail\":\"diagnose\",\"exp\":1793361721,\"nonce\":\"4AMaUCde5R9R_BSw_iEFOA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZmxnaU1FcmQ2SFpybDBjczlxbFZaN2FXa0VrQ0lRejA5MURtRDdQSmFIWSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIQDIhmyml_H4j_Rm73RE1nXM4DDPkv6gyt-QhxAlAAZ1WwIgDtrzjwjazrRYAM1NF3rKYpEuDtnbAvXeMDiOPTCsRwE"
+      },
+      "keys": [],
+      "expect": "the grant lives longer than its scope allows",
+      "dropped": []
+    },
+    {
+      "name": "a grant for another node",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-two\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"5I6dyVGulDOt-U58JK0Xxw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibGlyYktrdFRRdjk0bzRma3ZtZ0dIbUthdTV1dWlOeS1PVWs4Z2N4aUFpOCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIQCAOyMA_hfZWxIJc2tNg_qNufJ6pJUhQrjOfC4AB7gWzQIgGA-miyIagSPHthb276Q6mtTz71jJmwFfkWxb_JnJuwY"
+      },
+      "keys": [],
+      "expect": "the grant is for another device",
+      "dropped": []
+    },
+    {
+      "name": "a screen grant for a device request",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"screen\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"Cs2BeYEt9EF4ifXRGQZwYw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiRXRyRVQxU0ZXLXVuY2hPYmF5ZVhWMHZEVjhMVExNRzVwdUxiWUt4Y1dyUSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIAGHTcbLolnc6SIruEaD2u0PCSmwEfDaO_LbvN_0yInzAiAp7kXjuqwDRgOG15IKtPNsFbbomXN9ti6Z6jeEq8rhhQ"
+      },
+      "keys": [],
+      "expect": "the grant scope does not cover this action",
+      "dropped": []
+    },
+    {
+      "name": "a device grant for a screen request",
+      "scope": "screen",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"5DZjx5BYnBo8AxGiZNevZA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoib3hlajdzMXQyeERERW9wR1NjS1Q0X1RPaC1Gc0oxSVRNYndKcWlPa0xfdyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIFlSnAwKjQ1Z4yLhbpPPh4-Xr6_vquEhY2wmxky2M_GyAiEA8e6WSQOQkwuzfzs9xDv6__K20yIP_cPOKFtZQyJc3Og"
+      },
+      "keys": [],
+      "expect": "the grant scope does not cover this action",
+      "dropped": []
+    },
+    {
+      "name": "a key grant for a device request",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"am1uUd9_OgUH-xvD2PHOKQ\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZFM1eTgwZGlkYlhKbUtHZkFUU2NhZVUxY3phMUNWaHhqLUpJdWdSM2R2dyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQDSr2hBlgGg1hHbf6BlR08us8bHcSQmA14e8KOyg7sWtwIhAMHm6fnmF0COuJBVaAWkFxBvlsI1ufsM95LISgaEnzbd"
+      },
+      "keys": [],
+      "expect": "the grant scope does not cover this action",
+      "dropped": []
+    },
+    {
+      "name": "a key that is neither root nor approved",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"o39lNvzqs_4fulBMZcMR8Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"04tSQoO9fHW5yb09bK0LqQ\"}",
+        "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiR0gxOExhUXpsZnppS2JRbnhkMTFUMGtiakZQMnFFcXM2WmhVOUVkT01LOCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIDi0s624rqp87SdbTk2Zcy07LKwRjA5c6-44anYN3ZciAiAE2vea2COrRntI11Yrfo79MZyC1oBwiqE6brY6QcOnWA"
+      },
+      "keys": [],
+      "expect": "the signing key is not trusted",
+      "dropped": []
+    },
+    {
+      "name": "a grant whose operator is not the key owner",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"wGo1h3RKB4posuD2iZpicA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoicERqUE0zalgxQVE2YVRMRU1lc0FTbDQtRXR1ZGdwaWR1a1Zxd3daSmtRVSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIAE-MtfN35ovtkfKywTL_msj2yDHMOpA2-FQ8poUY1U5AiBqFiL7DB23Mq48IYDNiswnnS_Q0aiv9cCeZbl2mSPK4Q"
+      },
+      "keys": [],
+      "expect": "the signing key belongs to someone else",
+      "dropped": []
+    },
+    {
+      "name": "a grant whose credential field does not match",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"KiwPPIL_aRVkj0E-Vpcjow\"}",
+        "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiMXBFQ2JnR0VvR1dmTjR1VGZNTlBJamo3WEZQaml2b0g0bEdLUHBjbjE1byIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIGgzv_yvQ_Mzh9gmsLDRagEzWJjQc7gX_k1dzDmp_d3lAiBH_op-VkY85v-BjRANSdYTpkbSrx1k-Mp9TXRvh0SjAw"
+      },
+      "keys": [],
+      "expect": "the credential does not match the grant",
+      "dropped": []
+    },
+    {
+      "name": "a tampered grant",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-two\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"M_yqiLBr_PJqqdosD539UA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiNmpoVE1YbUxQNHFQSXdmQ0M1U2R4MGZiQ1N0c281ZllVSHN0WDhmVGRQRSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIGXTVOdMNW2VmMFZm7UyrYWv-jqeiwf76sD0U8KYqD71AiAdTzRKnjh7AH6AzBSNyc5lP_tjUqrkfNtTRZYhlgfMYQ"
+      },
+      "keys": [],
+      "expect": "the assertion challenge does not match the grant",
+      "dropped": []
+    },
+    {
+      "name": "a tampered signature",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"M_yqiLBr_PJqqdosD539UA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiNmpoVE1YbUxQNHFQSXdmQ0M1U2R4MGZiQ1N0c281ZllVSHN0WDhmVGRQRSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIGXTVOdMNW2VmMFZm7UyrYWv-jqeiwf76sD0U8KYqD71AiAdTzRKnjh7AH6AzBSNyc5lP_tjUqrkfNtTRZYhlgfMng"
+      },
+      "keys": [],
+      "expect": "the signature does not verify",
+      "dropped": []
+    },
+    {
+      "name": "a grant with whitespace",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\": 1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"heReRPBxPlOrLA0ds39tFA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiV1JDTi0tV2dXZ1dENndZeW1YR0ZCTk1LOUVYekRNQ2twaHV0S040V2pQdyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIBvQFffzT31PDD1uhtqVnJxgF63ztSCWj4VaR8-7KzfjAiEAnt9kS3QCH4WmVU9WxlGY6NSXUnyU0zB31rdnRA5SsVQ"
+      },
+      "keys": [],
+      "expect": "the grant is not canonical",
+      "dropped": []
+    },
+    {
+      "name": "a grant with reordered fields",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"op\":\"rosa@example.com\",\"v\":1,\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"heReRPBxPlOrLA0ds39tFA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiV1JDTi0tV2dXZ1dENndZeW1YR0ZCTk1LOUVYekRNQ2twaHV0S040V2pQdyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIBvQFffzT31PDD1uhtqVnJxgF63ztSCWj4VaR8-7KzfjAiEAnt9kS3QCH4WmVU9WxlGY6NSXUnyU0zB31rdnRA5SsVQ"
+      },
+      "keys": [],
+      "expect": "the grant is not canonical",
+      "dropped": []
+    },
+    {
+      "name": "no grant",
+      "scope": "device",
+      "envelope": null,
+      "keys": [],
+      "expect": "no grant",
+      "dropped": []
+    },
+    {
+      "name": "a grant that is not an object",
+      "scope": "device",
+      "envelope": "grant",
+      "keys": [],
+      "expect": "the grant is not an object",
+      "dropped": []
+    },
+    {
+      "name": "a grant without a signature",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"7o4tlPSkRPcg02C4MRZrJQ\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTkhHRTZWOUl2Qk0tRlZvYXZGQi1QX216T3R4WjdpWW5YUW90OTJHV3FtMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9"
+      },
+      "keys": [],
+      "expect": "the grant has no signature",
+      "dropped": []
+    },
+    {
+      "name": "a grant that is not JSON",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiYjR4OTFTOVoySWNHTjF6YVk3dHlYM0ltaWN3aWZPQzFXcjlwTm10ZlFPMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIEQOMM8HrpvFAsU2umDx7nUXvRw8LKsxm-km7SOdnXhfAiEAuYu6X5iM53icS25wM5Ps8xOEWNmlOMThRbt9Dj2Ho6A"
+      },
+      "keys": [],
+      "expect": "the grant is not JSON",
+      "dropped": []
+    },
+    {
+      "name": "a grant of version 2",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":2,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"oo4PMb2EQYrlFZqlMXBNRw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiR2lZQWJZTnZ1WEpXRVRFLWZaRHdSQzUzRFd2TE5BM1BXUUFyRmg5c1lxUSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIAM1USoLHVD8u03NJg2aE6LSjkfHX8h23k-KRJeECAVdAiEApuyioT68XrvrXb-Oboon9DKkRwFufsqiFQ_PlAW31cM"
+      },
+      "keys": [],
+      "expect": "the grant version is not supported",
+      "dropped": []
+    },
+    {
+      "name": "a grant with an uppercase operator",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"Rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"iVzlpkCepvzw0XvhKSDsCQ\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiOUZtOGpSQkhySkptbWhMbDdqXzVEdkJsQzk1cENyU0F5Tm1yaTJnTTZRayIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQCKsAET6zEG7RoIAY9CllebvLmR94kia01LkSTZAP_JQAIhAOczJ2NBj7DM6SUdQ9wXdl4MmHfJ0xlvJebVYkfdBW7_"
+      },
+      "keys": [],
+      "expect": "the grant operator must be a lowercase email",
+      "dropped": []
+    },
+    {
+      "name": "a grant with a right-to-left mark in the operator",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa‮@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"0qykSyf_CKqOc8l-7D9Ubw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUGxWSFRkbkFPQ1Z3ampTUFBDVHdiQ3N6a0pnaWpQR2NlNHlhVVJBTkNEcyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQCjuqh_pNg4C6feneGE3ZV_6-g8VHcWVentWULu0AkmxwIhAK-QCvKkWntsKQS05bbO5NGrggJrSpte_l8fsZ8-J6aZ"
+      },
+      "keys": [],
+      "expect": "the grant operator must be a lowercase email",
+      "dropped": []
+    },
+    {
+      "name": "a grant with markup in the operator",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"<b>rosa</b>@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"RFPelZ_3mS-6FgLQt2hqWw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiRVF4UFh1S2RXRlh6SUVER1JlMXV1LUVJTFN2anp6WmpSMFJtdE9LR0g4OCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQDxf8XBmMXNJKeL0jEmEnzLd40oNYivrQls1h-ibi_kcwIhAPAy7DompBPQi3tnqnrZ1bGeyIoOygCYA7R3Xv7I98si"
+      },
+      "keys": [],
+      "expect": "the grant operator must be a lowercase email",
+      "dropped": []
+    },
+    {
+      "name": "a grant with a short nonce",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"im26UNES1xTdfmzNstR1\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSEN1X1g0dS1oYUhMN2d3NUZrMVEwbEsyaVdqNnBobkpaQ2k4QWdUQ1FuayIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIDA3VOUqk6ouRGKXyIHsOoZZATy6W7cDAJQ1vKXUgbnCAiEAg8edaY6dTkiXeBT36HbiTAGLkvozxPFRGtnxjlNB4Qw"
+      },
+      "keys": [],
+      "expect": "the grant nonce is not 16 bytes",
+      "dropped": []
+    },
+    {
+      "name": "a grant with a detail that is too long",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"exp\":1793361660,\"nonce\":\"M6j1593Jwe2hoawEr_GiIQ\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoieEt1bVNrbXZBaUxNYXR5U01NMk1JUTdZdndvUzBscWUtTWZwV3RKZWJzbyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIQDa2hnw3wRDNhZ8mOSrZqPuDy3YkiGuKOtEzQiqOHVoiAIgP3gw76zt2Vn_BhknpRTEQ7FIGbIIsF9f7YjQM1M4dCg"
+      },
+      "keys": [],
+      "expect": "the grant detail is missing or too long",
+      "dropped": []
+    },
+    {
+      "name": "a grant with a detail that has quotes, accents and line breaks",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"ask: \\\"impressora\\\" não\\nimprime   <b>&</b>\",\"exp\":1793361660,\"nonce\":\"1yvZce3i6nTTszMUVl3s9Q\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiYV8yVUp6TlVFU2t0Qk1xQUVyQjdmU3ZnZmREN2lvam1qWVJDY0thX1Z5YyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQDhX8fcR4ae_uepVGpkdaEwaiINdLmTS4bXNaSBjN5myAIhAK57wpwb9yaX2UoCyJlNObaVP4TrFhLn6G2eXujQQYko"
+      },
+      "keys": [],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "a grant whose text carries a lone surrogate",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"x\ud800y\",\"exp\":1793361660,\"nonce\":\"QL9lz7GprQws0QkUWa41aw\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiWkxfZTE2QWFVTjAzR0JabHFHTGFXSnJWN0R1cXBrSW5NZDQtME9aRHlHUSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIQDmTTQptOHo2hKrlgxm5hwS1oQcRlnhS3J90cp7H-d3LAIgEoEzGdQ-gkS6BYVRgBJS2-LEq8T3OZHzEIDeP8VYopk"
+      },
+      "keys": [],
+      "expect": "the grant is not canonical",
+      "dropped": []
+    },
+    {
+      "name": "a grant with an unknown scope",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"admin\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"Z3vcGfrTAhBHmv4a28iA4w\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUWxHU21HRl9FY3lTQXp5MkxaZ1R2VmFiU1Q0MjB2MVFLRG1XVUhBRUo1WSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIE6wORfP4jWy00QHdAU7osSA1_oxmoBG5eZ-4r3CrDSJAiAiz0BbVtZTSLQidMXufYe-jDmlrDe3KSSi0SqKoFt6yw"
+      },
+      "keys": [],
+      "expect": "the grant scope is unknown",
+      "dropped": []
+    },
+    {
+      "name": "a grant with a fractional expiry",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361630.5,\"nonce\":\"l0oOaO_YuEukCPKrNLlNcA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoibXBEd29MVFRUQVp2WW91T1NTRkRsZm1DeWo0WWI2UUFGcG9Ga3BNQ3YzNCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCICgA2jK6L51W1DQt8TSVyQ1umMvmTne4YX9U2wTyPefMAiAMRN5dBlPQZ_N4uGENS9fdRxdvYlyeN1_eaOx9LHxIjg"
+      },
+      "keys": [],
+      "expect": "the grant expiry is not a whole number of seconds",
+      "dropped": []
+    },
+    {
+      "name": "an ES256 operator key approved by a root key",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"o39lNvzqs_4fulBMZcMR8Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"XiSPd3J0VYnkvVl82FaOQg\"}",
+        "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSVU3TExWZ3VEWTY5SGlPeUJHdlRqYzVKTmxWOVlqWE5hc1A2QURFZDk0NCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIQCx6tY6V5vi75Ms3HKY36aRwASx8XoIAJ3F9sUhBJSuggIgIqyLb3ujXgQs-wS2U_anMoLT10cNXmdbvuDcXrYdkYk"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"Y3VWrlq1Z64gw7Cuw67z-Q\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaWRZcDRhLU9yenA5SncwZXJhZ0FRbG1UYnB6SWxuZ283WkplNTV3cXd3NCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEQCIHJmkFNiL_uRrls5pfyZTaQSNliGcNwy24aDd3EugMz7AiBUO5-xet2YjPIbeKJskIpsVNmMC5Sk2mElC3agpsDkQQ"
+          }
+        },
+        {
+          "credentialId": "1Lh2sSkJ5r3pT7T7lSzKiA",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "RSA",
+            "n": "sdxFlTa5Rw91-WGJI5kLr-0jWmO_SmQhUZXZrSocXlWkElj9qRd9sNWbYo2U8bTCWfQPX9z634BZJqm1bcuoGEcvpBIFq4MTDxuK-rZlZ1L2w-WC3ORYDVRQfjTh_4uq65CwJNf_z3ua8WuDJF3uxLo-TKuSltsWtsS_KrFkGMV_SzfBN39KLhRbQo337j6jOnhHm9QXwgPdctUyXWtNZhKHNgomXTn6Ye3EbirOc_B2pJAOT2P-G5D27tSEm3t2nhwFuLvOSc_cqtczXCAd4Salzw_ZiXMXwrevwySjRPYK9REUMEo5H6W8Gz4jvbOOvomZegL29XfX95E3nq77gw",
+            "e": "AQAB"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"GfDUXEntKUn09815MxR70g\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:1Lh2sSkJ5r3pT7T7lSzKiA:gD4rJtidHqKgqP-oFOjU_O_8eDBoKdL5v0nke0DmxAg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"5XCOTaXHUImH8xdMsjGA5w\"}",
+            "credentialId": "GfDUXEntKUn09815MxR70g",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTlRtb1ozbTA1Z1EyN19HeVc3RjdlRUhGSnBGUlM2WG1WSTVDQnpqaHloOCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "djHrWXlbnqyKxV9B031o7KEqMusVhdxvyqO4JJBkl57SSTgRL1vboi-Da7PR9xkX-xNiW5FXtAG_aZrmdz7JEwdIhVDpLZzjKHIsmihGOniW1dyGtID8rIZi6CgvFD0lO5UT5xDHYJH-sIZHLVTmDvBn-0Zef2myz1y9H8tDF4uko7i4nlqmpD68hp3vMfENNtiFA111rFUxYVhgpstr3mOx82nfzvRJI9Yeve7ou4ByYSLWFeOdD6ozv0nPkKXivkPtbjVnK2nm3t0ndKQq4cs89juZw8FuAcTFMy4Pyq5BHin4LE-N2ZrFqNrD5XoGbX7JDzdZQHK6UaZp84bCHQ"
+          }
+        },
+        {
+          "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "crv": "Ed25519",
+            "x": "AGskp1Bopl5EwPonF2eyp_ryKRg56R1PFWkaYywLL5g",
+            "kty": "OKP"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"Xoz2GPMX0wz3XVm920kkgQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:u-qRML4OaZsWZxZfQ0dl6Q:8JnFNY8vqjMUUrADeFvL0latxIFolHgUhsMucRwCDq8:operator@example.com\",\"exp\":1793361720,\"nonce\":\"H-M8paINIGF58D4ipdnldw\"}",
+            "credentialId": "Xoz2GPMX0wz3XVm920kkgQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSzZSdGxzTnNNUVd2TUxnS003YlJ4S3VGOENZQ0VMMDBIRE56Y2RJZGtIMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "Cs2hn96Y3z7chU1T0uf-mWLWF08oswnk_OeBnSypil-TqOLG5TAYRKofqr2YXnv6wDBUxEE6FlFebuLU7deAAg"
+          }
+        }
+      ],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "an RS256 operator key approved by a root key",
+      "scope": "screen",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"1Lh2sSkJ5r3pT7T7lSzKiA\",\"node\":\"node//pc-one\",\"scope\":\"screen\",\"detail\":\"diagnose\",\"exp\":1793361720,\"nonce\":\"eYZe8dlX338NRK4SovPv7w\"}",
+        "credentialId": "1Lh2sSkJ5r3pT7T7lSzKiA",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiQTk5SVhUUVgyU20zZWhlcWVYZVBHbnF6VlNsLS1sQ1d3SDBHUlhvV09tNCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "XnO8GvBPpkSXKS91aTAnc75Pfas7HZuykH29updwg-ejvkBCKYq4gb6q8ukJtwOnPUythnH-IPHteSFSXQaodnzUsJzIQX9MqPycvnl-cTkroxy9vMrzmdVBPDAnWnhMiIzw4ZkFylD0M4CkkN6AnntAs787YzlvN1eebnntakiD6e4kLv0qKmGZV1H_BtztBwH2DyPQ7kmaob3Dw5P0oiXIOS-NGPRxyo6aQM1JSKCW92K4N9cKM0un7L7uOei13ZOdY2wSfoiq9Y2N8LYbmbqhblDsgn0-isWd0Cjh981_DRro3nUNvjWCFESxDqz7oLzMiZUCc2yBDkvv9zLDWw"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"Y3VWrlq1Z64gw7Cuw67z-Q\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaWRZcDRhLU9yenA5SncwZXJhZ0FRbG1UYnB6SWxuZ283WkplNTV3cXd3NCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEQCIHJmkFNiL_uRrls5pfyZTaQSNliGcNwy24aDd3EugMz7AiBUO5-xet2YjPIbeKJskIpsVNmMC5Sk2mElC3agpsDkQQ"
+          }
+        },
+        {
+          "credentialId": "1Lh2sSkJ5r3pT7T7lSzKiA",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "RSA",
+            "n": "sdxFlTa5Rw91-WGJI5kLr-0jWmO_SmQhUZXZrSocXlWkElj9qRd9sNWbYo2U8bTCWfQPX9z634BZJqm1bcuoGEcvpBIFq4MTDxuK-rZlZ1L2w-WC3ORYDVRQfjTh_4uq65CwJNf_z3ua8WuDJF3uxLo-TKuSltsWtsS_KrFkGMV_SzfBN39KLhRbQo337j6jOnhHm9QXwgPdctUyXWtNZhKHNgomXTn6Ye3EbirOc_B2pJAOT2P-G5D27tSEm3t2nhwFuLvOSc_cqtczXCAd4Salzw_ZiXMXwrevwySjRPYK9REUMEo5H6W8Gz4jvbOOvomZegL29XfX95E3nq77gw",
+            "e": "AQAB"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"GfDUXEntKUn09815MxR70g\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:1Lh2sSkJ5r3pT7T7lSzKiA:gD4rJtidHqKgqP-oFOjU_O_8eDBoKdL5v0nke0DmxAg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"5XCOTaXHUImH8xdMsjGA5w\"}",
+            "credentialId": "GfDUXEntKUn09815MxR70g",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTlRtb1ozbTA1Z1EyN19HeVc3RjdlRUhGSnBGUlM2WG1WSTVDQnpqaHloOCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "djHrWXlbnqyKxV9B031o7KEqMusVhdxvyqO4JJBkl57SSTgRL1vboi-Da7PR9xkX-xNiW5FXtAG_aZrmdz7JEwdIhVDpLZzjKHIsmihGOniW1dyGtID8rIZi6CgvFD0lO5UT5xDHYJH-sIZHLVTmDvBn-0Zef2myz1y9H8tDF4uko7i4nlqmpD68hp3vMfENNtiFA111rFUxYVhgpstr3mOx82nfzvRJI9Yeve7ou4ByYSLWFeOdD6ozv0nPkKXivkPtbjVnK2nm3t0ndKQq4cs89juZw8FuAcTFMy4Pyq5BHin4LE-N2ZrFqNrD5XoGbX7JDzdZQHK6UaZp84bCHQ"
+          }
+        },
+        {
+          "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "crv": "Ed25519",
+            "x": "AGskp1Bopl5EwPonF2eyp_ryKRg56R1PFWkaYywLL5g",
+            "kty": "OKP"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"Xoz2GPMX0wz3XVm920kkgQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:u-qRML4OaZsWZxZfQ0dl6Q:8JnFNY8vqjMUUrADeFvL0latxIFolHgUhsMucRwCDq8:operator@example.com\",\"exp\":1793361720,\"nonce\":\"H-M8paINIGF58D4ipdnldw\"}",
+            "credentialId": "Xoz2GPMX0wz3XVm920kkgQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSzZSdGxzTnNNUVd2TUxnS003YlJ4S3VGOENZQ0VMMDBIRE56Y2RJZGtIMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "Cs2hn96Y3z7chU1T0uf-mWLWF08oswnk_OeBnSypil-TqOLG5TAYRKofqr2YXnv6wDBUxEE6FlFebuLU7deAAg"
+          }
+        }
+      ],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "an EdDSA operator key approved by a root key",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"u-qRML4OaZsWZxZfQ0dl6Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"6K_fe4rPFy5W-PimruL5Sg\"}",
+        "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiN0doUVpkQy1ZNVVrQ3pPS2RHQ2RwR216aHdBMWo3Yzc5OTZTS0Fydm5uMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "SF4TrsTOb-6RXeAbc6YFJxcb3eQpO241wIXgD3-6QGNd2_vGt9p_MPVcQqsNGK07G4r6fGN_39Qw97_PalrBBA"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"Y3VWrlq1Z64gw7Cuw67z-Q\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaWRZcDRhLU9yenA5SncwZXJhZ0FRbG1UYnB6SWxuZ283WkplNTV3cXd3NCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEQCIHJmkFNiL_uRrls5pfyZTaQSNliGcNwy24aDd3EugMz7AiBUO5-xet2YjPIbeKJskIpsVNmMC5Sk2mElC3agpsDkQQ"
+          }
+        },
+        {
+          "credentialId": "1Lh2sSkJ5r3pT7T7lSzKiA",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "RSA",
+            "n": "sdxFlTa5Rw91-WGJI5kLr-0jWmO_SmQhUZXZrSocXlWkElj9qRd9sNWbYo2U8bTCWfQPX9z634BZJqm1bcuoGEcvpBIFq4MTDxuK-rZlZ1L2w-WC3ORYDVRQfjTh_4uq65CwJNf_z3ua8WuDJF3uxLo-TKuSltsWtsS_KrFkGMV_SzfBN39KLhRbQo337j6jOnhHm9QXwgPdctUyXWtNZhKHNgomXTn6Ye3EbirOc_B2pJAOT2P-G5D27tSEm3t2nhwFuLvOSc_cqtczXCAd4Salzw_ZiXMXwrevwySjRPYK9REUMEo5H6W8Gz4jvbOOvomZegL29XfX95E3nq77gw",
+            "e": "AQAB"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"GfDUXEntKUn09815MxR70g\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:1Lh2sSkJ5r3pT7T7lSzKiA:gD4rJtidHqKgqP-oFOjU_O_8eDBoKdL5v0nke0DmxAg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"5XCOTaXHUImH8xdMsjGA5w\"}",
+            "credentialId": "GfDUXEntKUn09815MxR70g",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiTlRtb1ozbTA1Z1EyN19HeVc3RjdlRUhGSnBGUlM2WG1WSTVDQnpqaHloOCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "djHrWXlbnqyKxV9B031o7KEqMusVhdxvyqO4JJBkl57SSTgRL1vboi-Da7PR9xkX-xNiW5FXtAG_aZrmdz7JEwdIhVDpLZzjKHIsmihGOniW1dyGtID8rIZi6CgvFD0lO5UT5xDHYJH-sIZHLVTmDvBn-0Zef2myz1y9H8tDF4uko7i4nlqmpD68hp3vMfENNtiFA111rFUxYVhgpstr3mOx82nfzvRJI9Yeve7ou4ByYSLWFeOdD6ozv0nPkKXivkPtbjVnK2nm3t0ndKQq4cs89juZw8FuAcTFMy4Pyq5BHin4LE-N2ZrFqNrD5XoGbX7JDzdZQHK6UaZp84bCHQ"
+          }
+        },
+        {
+          "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "crv": "Ed25519",
+            "x": "AGskp1Bopl5EwPonF2eyp_ryKRg56R1PFWkaYywLL5g",
+            "kty": "OKP"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"Xoz2GPMX0wz3XVm920kkgQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:u-qRML4OaZsWZxZfQ0dl6Q:8JnFNY8vqjMUUrADeFvL0latxIFolHgUhsMucRwCDq8:operator@example.com\",\"exp\":1793361720,\"nonce\":\"H-M8paINIGF58D4ipdnldw\"}",
+            "credentialId": "Xoz2GPMX0wz3XVm920kkgQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiSzZSdGxzTnNNUVd2TUxnS003YlJ4S3VGOENZQ0VMMDBIRE56Y2RJZGtIMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "Cs2hn96Y3z7chU1T0uf-mWLWF08oswnk_OeBnSypil-TqOLG5TAYRKofqr2YXnv6wDBUxEE6FlFebuLU7deAAg"
+          }
+        }
+      ],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "an approval whose expiry passed long ago",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"o39lNvzqs_4fulBMZcMR8Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"glim4xHf3jbuJWNmTCNfyw\"}",
+        "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiMGR1OWdsOGtGdGdiTG1lNVh3dUxIS00yMzVUZVZfdkxCOTFlb2prb042ZyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQCRPFmGQHbfvB-3CaHUgTMdiPMdJIif3So519xGPK4TYgIhAKQPLD2ydu08RcLpkmVWXgiNPAhXnHJ4w25j-IM9X9Bv"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793275200,\"nonce\":\"LNd5QTXtpMQl-HU18VVNEA\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiT3NyeHpPRTRrMjRuS0E4TGt1Z180djNCd09HdTQwYnV6NlBBZklCV3FxcyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEYCIQCrCFdIbQ_2oSB_Y7JtLSh-6KxDS6yoBJrbxAwD_MM1dAIhAPlI5PlQtBYh6l88YoJa4x3D7ygl_bWYGnYmlyuLtCeI"
+          }
+        }
+      ],
+      "expect": null,
+      "dropped": []
+    },
+    {
+      "name": "a stored key whose public key was swapped",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"u-qRML4OaZsWZxZfQ0dl6Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"FJRSWInPMcS8poLSSzgfiw\"}",
+        "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZmlYRUUtZ1dZYUNTLWNzX2VOLUtrSmJmYUpHM1BmdFNwNTVoVDJGXy1SYyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "jLEhotiYiI-3NawlzV8VidV0CcQHvDN4UgMTa9OWmCf0zsiNolsp1NXBt7Il4cDOSZpXw3FlYti06gBOUTC1Aw"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"zqTZZ5Q7luzAY2OdZvdebw\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiUlhoNlFLVkpud0wxekNoR19VRmp4SWhUM2VSaTlWREt5T1lTakx3Z3g5VSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEQCIFuN42dO-sPWnmVyYnimqmu3kPC65AGbGRQPKLI5tqp5AiAx3c32pgFWxdCQrvWvnNnFwS2_Qu2Je3kzMWn57PveYw"
+          }
+        },
+        {
+          "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "RSA",
+            "n": "sdxFlTa5Rw91-WGJI5kLr-0jWmO_SmQhUZXZrSocXlWkElj9qRd9sNWbYo2U8bTCWfQPX9z634BZJqm1bcuoGEcvpBIFq4MTDxuK-rZlZ1L2w-WC3ORYDVRQfjTh_4uq65CwJNf_z3ua8WuDJF3uxLo-TKuSltsWtsS_KrFkGMV_SzfBN39KLhRbQo337j6jOnhHm9QXwgPdctUyXWtNZhKHNgomXTn6Ye3EbirOc_B2pJAOT2P-G5D27tSEm3t2nhwFuLvOSc_cqtczXCAd4Salzw_ZiXMXwrevwySjRPYK9REUMEo5H6W8Gz4jvbOOvomZegL29XfX95E3nq77gw",
+            "e": "AQAB"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:u-qRML4OaZsWZxZfQ0dl6Q:8JnFNY8vqjMUUrADeFvL0latxIFolHgUhsMucRwCDq8:operator@example.com\",\"exp\":1793361720,\"nonce\":\"FODdfUcUnkEDDuwCuYXeNQ\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiM2FPOHpPR0E2WHZIRUYwR2RzdWZsdnFzeEp6YjRqV2tyTTVQbF9ld2pLMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEUCIQCOTERbsbxfjwUP6UY2VIW-wuj4Ve7lMSx5KEvh_eWAsgIgRAHmHtCTOMjqQ3YLBle8gRYlWSq00ODM0WHyZU9IjLQ"
+          }
+        }
+      ],
+      "expect": "the signing key is not trusted",
+      "dropped": [
+        {
+          "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+          "reason": "the approval is for another key"
+        }
+      ]
+    },
+    {
+      "name": "a key approved by a non-root key",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"u-qRML4OaZsWZxZfQ0dl6Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"O7lslCa4-kMNc12Cr9KQ5w\"}",
+        "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiYmE0cGVlTzQ1VGpXZC1BTTFKNk5PZlpXRW9CeU0tMmRHM3VHRXF3Z3FEWSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "Xj0_87HEHtQ_XQXp3NS7WvqyePeg0Q2kNaYsWHU-uhpGR9R8qMifwno2AFFIhqH76P9xnXf4iER--LQGsL5BAw"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"W-ddEtxW_qsVfcAJ7lNW3A\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiN1FIc0t5cDlteVRSU0hMd3JPSTVZLXliNVZQb2pLeW9VYUNGRm9sMW5tdyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEUCIDUki1rIoxizFewfGi6aVOrWQV0Y-1j8hylfPbYI62XKAiEAkffY49jIHvdZgwjSCng-_p4B9Rv9I0GfSgviLidNhlQ"
+          }
+        },
+        {
+          "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "crv": "Ed25519",
+            "x": "AGskp1Bopl5EwPonF2eyp_ryKRg56R1PFWkaYywLL5g",
+            "kty": "OKP"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "operator@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"o39lNvzqs_4fulBMZcMR8Q\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:u-qRML4OaZsWZxZfQ0dl6Q:8JnFNY8vqjMUUrADeFvL0latxIFolHgUhsMucRwCDq8:operator@example.com\",\"exp\":1793361720,\"nonce\":\"_uE7bZtBef5mQIUh-U3qsA\"}",
+            "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiaC13bU9TUE1IeHdJOURkelpyQVVBSTdGNjFMM21GcWtMck9ITjNKSVZaRSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEQCIGEBFc4iSiJjWDdLjKVmV5Y-vAiEInUxUEH6ZiH5FCrCAiBCslEvpviPNOCNWffXfEe6Icu5snCslhQ9C_bC5GmeUw"
+          }
+        }
+      ],
+      "expect": "the signing key is not trusted",
+      "dropped": [
+        {
+          "credentialId": "u-qRML4OaZsWZxZfQ0dl6Q",
+          "reason": "the approval was not signed by a root key"
+        }
+      ]
+    },
+    {
+      "name": "an approval for another key",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"o39lNvzqs_4fulBMZcMR8Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"PHsImXBdDEvV_zxkIyWXjQ\"}",
+        "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiR3NSdkNkZllFWDhzUmZhTWdpMURpUHhGYk9XR3dLdEpodk5WS3d5emo2MCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEQCIA9rYEXdjMfv5_zuaLwwMwQCt2ycrEDSDSO1AaDH2kdGAiBSoJNS-oRkLJIHvb8Hddkro0kLnGHlx6AKzSTnX-ULPA"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:gD4rJtidHqKgqP-oFOjU_O_8eDBoKdL5v0nke0DmxAg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"99ABwsdbUpsjSmwU55JZBw\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoieHR4cnU0dEYydmNGcHVXeF9FVnBleE02ZnQyazlLOUZITlppbVNxVngtYyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEUCIEYk_RsxAsar8VwIqrY7_N6Jev4Do958x3n7PKDEViX5AiEA5S_Zu5S2U97TPEW2SyUUb1eOSxXr0RVhuJOImLmRsA0"
+          }
+        }
+      ],
+      "expect": "the signing key is not trusted",
+      "dropped": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "reason": "the approval is for another key"
+        }
+      ]
+    },
+    {
+      "name": "an approval with a device scope",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"o39lNvzqs_4fulBMZcMR8Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"Svfyacyvb5ulnbB7e3jb2Q\"}",
+        "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoieFNsNEFGNHBwN2R6R0s0d1Q0THhhX1VDcGtJcjhjNktLOGFMUVhEOWV1OCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEUCIHeJ_Fft5vladXE-s_yFayMG6G9PvanW0lGOAHWqNkaIAiEAg7XoLF59c_s8Sdva8uQ7iJ7l2Hz33YWm7En7bswSZBA"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"vZrVRZ1ooBmjS9YhPqfwlg\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoia0VLcnIzNFNlbHY2c1o3T1p0NFBEWlhvZzJJcERjWlhadUN6VUNlT0g3ZyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEYCIQCaE23NZ0kY5L4_ldoNPJtSHjsrYr1Moka3FxOnWSwJTgIhAMvIin-_z87idWLo-X-yGN9UcBQuqFzXUn1WNKylDbEj"
+          }
+        }
+      ],
+      "expect": "the signing key is not trusted",
+      "dropped": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "reason": "the approval is for another key"
+        }
+      ]
+    },
+    {
+      "name": "an approval with a tampered signature",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"operator@example.com\",\"cred\":\"o39lNvzqs_4fulBMZcMR8Q\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"d2LrKPvNkRZ8Qo19bARdYA\"}",
+        "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiN0FOZjd4Y0R6Qm1YNy1OTE1SanBGNXAzTXgxSGZCRFpPVExQVi05b0gwMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQCn-JIIdcPwcOO278aJBvzNS0XLVdVF5SVOWddqIvpR5QIhAN1c__anPlmzs2eWunAXtAMNoc-QM5sPgo-A3A0N4QxF"
+      },
+      "keys": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "owner": "operator@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "wDezKmiOwnkBBCYvzKrkTDxi5Bv8G3pQufYLaqElpgc",
+            "y": "7nzwHMI5o1SrdBNNip-fy8oQJTZnjdOiBDEWoaCpa48",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:o39lNvzqs_4fulBMZcMR8Q:G4OWfFild6iUi7pqsuC0WvxvytcD5pvAUks4_EPYwWg:operator@example.com\",\"exp\":1793361720,\"nonce\":\"MvMaoOFtdr9LrHVvmj4bKw\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiNHA5VmI0R3g3cV83Y1hHbzFlYTdjblBFMEh5RFdBQnZaSzdWZ2x5eXllVSIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEQCIBF4CSwPT3tD3IW4Sw4YB9ECn2ZSCpUmwJAcwdWW98siAiB5cE-M43dLrUvUz7eCcxZMfeKzmwL7PlKbms2tKB0K5g"
+          }
+        }
+      ],
+      "expect": "the signing key is not trusted",
+      "dropped": [
+        {
+          "credentialId": "o39lNvzqs_4fulBMZcMR8Q",
+          "reason": "the signature does not verify"
+        }
+      ]
+    },
+    {
+      "name": "an approval that names a root key",
+      "scope": "device",
+      "envelope": {
+        "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":\"node//pc-one\",\"scope\":\"device\",\"detail\":\"diagnose\",\"exp\":1793361660,\"nonce\":\"2TJiE4gKhSyytX2kXDU_qA\"}",
+        "credentialId": "j7U1VQ5nABIowblISD78fQ",
+        "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+        "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiX25jb3hTTzI3aEl2c0JPV3dqZDFmMmJHcWZPSmFkTnB3UG9ZUno4bXlyMCIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+        "signature": "MEYCIQC0nqTp7j4ohUAmXYt7VpvYLpw_Vo3JtDCQii6TX-pvEAIhAPTvit0NpWoaNFhDvQVFpuUPkSJbVQvqaVcjwPAhonD2"
+      },
+      "keys": [
+        {
+          "credentialId": "j7U1VQ5nABIowblISD78fQ",
+          "owner": "rosa@example.com",
+          "jwk": {
+            "kty": "EC",
+            "x": "RLdOCDG8hL_OZmMZjIzv3PxRRXdl2I081oV6eqlwTNc",
+            "y": "FbmYvmtQTNRpTmH4tovh9-k4vTmIhDKR-Z9io-slT98",
+            "crv": "P-256"
+          },
+          "approvedAt": "2026-10-30T11:00:00.000Z",
+          "approvedBy": "rosa@example.com",
+          "approval": {
+            "grant": "{\"v\":1,\"op\":\"rosa@example.com\",\"cred\":\"j7U1VQ5nABIowblISD78fQ\",\"node\":null,\"scope\":\"key\",\"detail\":\"approve:j7U1VQ5nABIowblISD78fQ:y4nIhg2yK9277TQcQVZBmX0_H78sFwc2lhApxxDU458:rosa@example.com\",\"exp\":1793361720,\"nonce\":\"qTt4vMzXOA7ANynmMORQTA\"}",
+            "credentialId": "j7U1VQ5nABIowblISD78fQ",
+            "authenticatorData": "1jIQ9G3MLK2PN4j0qYlRI660ZjtBB6rt2IDPWTrkhe4FAAAABw",
+            "clientDataJSON": "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiZUVsVUpsVV91b25BWXMzSWpWRTZyUWZKcGtpYWtOc2ZGM0FhZE50RkNDbyIsIm9yaWdpbiI6Imh0dHBzOi8vaXQuZXhhbXBsZS5jb20iLCJjcm9zc09yaWdpbiI6ZmFsc2V9",
+            "signature": "MEUCIDf9DEuY3gphGC3PUK4FNqCwAHRLFAoXYHiV-QEWZunjAiEAkJQKR8bnRVkYWcoDJ6PqJeZaDRkP4w63jC8DrmfY64E"
+          }
+        }
+      ],
+      "expect": null,
+      "dropped": [
+        {
+          "credentialId": "j7U1VQ5nABIowblISD78fQ",
+          "reason": "the stored key is already a root key"
+        }
+      ]
+    }
+  ]
+}

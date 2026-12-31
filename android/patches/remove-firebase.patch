@@ -1,0 +1,101 @@
+diff --git a/app/build.gradle b/app/build.gradle
+index 81c5985..29badbd 100644
+--- a/app/build.gradle
++++ b/app/build.gradle
+@@ -1,6 +1,5 @@
+ plugins {
+     id 'com.android.application'
+-    id 'com.google.gms.google-services'
+ }
+ 
+ def releaseKeystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+@@ -85,7 +84,6 @@ dependencies {
+     implementation 'com.github.yuriy-budiyev:code-scanner:2.3.2'
+     implementation 'com.karumi:dexter:6.2.2'
+     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+-    implementation 'com.google.firebase:firebase-messaging:23.4.1'
+     implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.7.0'
+     implementation 'androidx.appcompat:appcompat:1.6.1'
+     implementation 'androidx.preference:preference-ktx:1.2.1'
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 36dff48..dd649b6 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -23,10 +23,6 @@
+         android:theme="@style/Theme.MeshCentralAgent">
+         <!-- <activity android:name=".SettingsActivity" android:label="@string/title_activity_settings"></activity> -->
+ 
+-        <meta-data
+-            android:name="com.google.firebase.messaging.default_notification_channel_id"
+-            android:value="@string/default_notification_channel_id" />
+-
+         <activity
+             android:name=".MainActivity"
+             android:theme="@style/Theme.MeshCentralAgent.NoActionBar"
+@@ -46,14 +42,6 @@
+             </intent-filter>
+         </activity>
+ 
+-        <service
+-            android:name=".MeshFirebaseMessagingService"
+-            android:exported="false">
+-            <intent-filter>
+-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+-            </intent-filter>
+-        </service>
+         <service
+             android:name=".ScreenCaptureService"
+             android:foregroundServiceType="mediaProjection" />
+diff --git a/app/src/main/java/com/meshcentral/agent/MainActivity.kt b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+index e0bcf3d..4452bae 100644
+--- a/app/src/main/java/com/meshcentral/agent/MainActivity.kt
++++ b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+@@ -1,6 +1,5 @@
+ package com.meshcentral.agent
+ 
+-//import com.google.firebase.iid.FirebaseInstanceId
+ import android.Manifest
+ import android.annotation.SuppressLint
+ import android.app.Activity
+@@ -41,7 +40,6 @@ import androidx.core.view.ViewCompat
+ import androidx.core.view.WindowCompat
+ import androidx.core.view.WindowInsetsCompat
+ import androidx.preference.PreferenceManager
+-import com.google.firebase.messaging.FirebaseMessaging
+ import org.json.JSONObject
+ import java.io.ByteArrayInputStream
+ import java.math.BigInteger
+@@ -174,20 +172,6 @@ class MainActivity : AppCompatActivity() {
+         // Check if this device has a camera
+         cameraPresent = applicationContext.packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY)
+ 
+-        //val fcmId = FirebaseInstallations.getInstance().id
+-        val fcmToken = FirebaseMessaging.getInstance().token
+-        fcmToken.addOnSuccessListener(this) { tokenString ->
+-            pushMessagingToken = tokenString
+-        }
+-
+-        /*
+-        FirebaseInstanceId.getInstance().instanceId.addOnSuccessListener(this
+-        ) { instanceIdResult ->
+-            pushMessagingToken = instanceIdResult.token
+-            //println("messagingToken: $pushMessagingToken")
+-        }
+-        */
+-
+         // See if we were opened by a notification with a URL
+         var intentUrl : String? = intent.getStringExtra("url")
+         //println("Main Activity Create URL: $intentUrl")
+diff --git a/build.gradle b/build.gradle
+index 4155ca1..068bcd4 100644
+--- a/build.gradle
++++ b/build.gradle
+@@ -6,7 +6,6 @@ buildscript {
+     }
+     dependencies {
+         classpath 'com.android.tools.build:gradle:9.3.1'
+-        classpath 'com.google.gms:google-services:4.4.0'
+ 
+         // NOTE: Do not place your application dependencies here; they belong
+         // in the individual module build.gradle files

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="managed_short_support">Este celular é da empresa. Para mudar isso, fale com o suporte de TI.</string>
+    <string name="managed_long_support">Este celular é da empresa e o suporte de TI cuida dele. Ninguém vê a sua tela sem o seu ok, a cada vez. Para tirar o app ou devolver o celular, fale com o suporte de TI.</string>
+    <string name="screen_consent_title">Mostrar a sua tela?</string>
+    <string name="screen_consent_message">O suporte de TI quer ver a tela deste celular agora. Ele só vê, não toca em nada. Você pode parar quando quiser no aviso do topo da tela.</string>
+    <string name="screen_consent_allow">Permitir</string>
+    <string name="screen_consent_refuse">Recusar</string>
+    <string name="pairing_code_checking">Conferindo o cadastro…</string>
+    <string name="pairing_code_refused">Este cadastro venceu ou já foi usado. Peça outro ao suporte de TI.</string>
+    <string name="pairing_code_offline">Não deu para falar com o suporte de TI. Confira a internet e tente de novo.</string>
+</resources>

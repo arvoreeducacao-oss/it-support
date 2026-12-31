@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_server">Cadastrar</string>
+    <string name="manual_setup_server">Cadastrar com link</string>
+    <string name="connect">Conectar</string>
+    <string name="disconnect">Desconectar</string>
+    <string name="clear_server">Apagar cadastro</string>
+    <string name="no_server_setup">Não cadastrado</string>
+    <string name="invalid_qrcode">Este não é o QR de cadastro</string>
+    <string name="camera_unavailable">Câmera indisponível</string>
+    <string name="camera_unavailable_message">Não deu para abrir a câmera. Feche outros apps que estejam usando a câmera e tente de novo, ou cadastre com o link.</string>
+    <string name="retry">Tentar de novo</string>
+    <string name="agent_identity_error_title">Conexão segura indisponível</string>
+    <string name="agent_identity_error_message">Não deu para criar a identidade segura do celular. Tente conectar de novo. Se não der certo, feche e abra o app.</string>
+    <string name="previous">Voltar</string>
+    <string name="disconnected">Desconectado</string>
+    <string name="connecting">Conectando</string>
+    <string name="connected">Conectado</string>
+    <string name="authenticating">Verificando</string>
+    <string name="close">Fechar</string>
+    <string name="sharescreen">Compartilhar a tela</string>
+    <string name="stopsharescreen">Parar de compartilhar a tela</string>
+    <string name="stop_sharing">Parar</string>
+    <string name="displaysharing">A tela está sendo compartilhada</string>
+    <string name="accept">Aceitar</string>
+    <string name="reject">Recusar</string>
+    <string name="pairing_title">Cadastro no suporte</string>
+    <string name="support_sessions">%1$d pessoas do suporte conectadas</string>
+    <string name="support_notice_title">Aviso do suporte</string>
+    <string name="support_notices_channel">Avisos do suporte</string>
+    <string name="screen_sharing_channel">Compartilhamento de tela</string>
+    <string name="settings">Configurações</string>
+    <string name="loginVerification">Confirmação de login</string>
+    <string name="enablepushauthentication">Ativar notificações</string>
+    <string name="automatic_connection">Conexão automática</string>
+    <string name="automatically_connect_to_server">Conecta ao suporte sozinho</string>
+    <string name="only_connect_when_requested">Só conecta quando você toca em Conectar</string>
+    <string name="automatic_consent">Mostrar a tela sem perguntar</string>
+    <string name="automatically_give_consent_to_remote_agent">Mostra a tela quando o suporte pede, sem perguntar</string>
+    <string name="always_ask_for_consent_when_remote_agent_connects">Sempre pergunta antes de mostrar a tela ao suporte</string>
+    <string name="setup_message">Cadastrar este celular em %1$s?</string>
+    <string name="clear_server_setup">Apagar o cadastro deste celular no suporte?</string>
+    <string name="server_pairing_link">Link de cadastro</string>
+    <string name="invalid_server_pairing_link">Link de cadastro inválido</string>
+</resources>

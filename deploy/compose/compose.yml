@@ -1,0 +1,198 @@
+name: it-support
+
+x-mesh-accounts: &mesh-accounts
+  MESH_ADMIN_USER: ${MESH_ADMIN_USER:-admin}
+  MESH_BOT_USER: ${MESH_BOT_USER:-support-bot}
+  MESH_SCREEN_USER: ${MESH_SCREEN_USER:-support-screen}
+
+x-hardened: &hardened
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-read-only: &read-only
+  read_only: true
+  tmpfs: [/tmp]
+
+services:
+  meshcentral-accounts:
+    <<: *hardened
+    build: ../../meshcentral-server
+    image: it-support-meshcentral:local
+    entrypoint: [sh, /opt/meshcentral/accounts.sh]
+    environment:
+      <<: *mesh-accounts
+      MESH_ADMIN_PASSWORD: ${MESH_ADMIN_PASSWORD:?set MESH_ADMIN_PASSWORD in .env}
+      MESH_BOT_PASSWORD: ${MESH_BOT_PASSWORD:?set MESH_BOT_PASSWORD in .env}
+      MESH_SCREEN_PASSWORD: ${MESH_SCREEN_PASSWORD:?set MESH_SCREEN_PASSWORD in .env}
+      MESH_SCREEN_NAME: ${COMPANY_NAME:-Your company} IT
+    configs:
+      - source: meshcentral
+        target: /etc/meshcentral/config.json
+    volumes:
+      - meshcentral-data:/data
+    networks: [internal]
+
+  meshcentral:
+    <<: *hardened
+    image: it-support-meshcentral:local
+    depends_on:
+      meshcentral-accounts:
+        condition: service_completed_successfully
+    environment:
+      <<: *mesh-accounts
+      GATE_MODE: ${GATE_MODE:-enforce}
+      GATE_ORIGIN: https://${PANEL_HOST:?set PANEL_HOST in .env}
+      GATE_RP_ID: ${PANEL_HOST:?set PANEL_HOST in .env}
+      GATE_ROOT_KEYS: ${GATE_ROOT_KEYS:-[]}
+    configs:
+      - source: meshcentral
+        target: /etc/meshcentral/config.json
+    volumes:
+      - meshcentral-data:/data
+    ports:
+      - 127.0.0.1:4430:4430
+    networks: [internal]
+    restart: unless-stopped
+
+  agent:
+    <<: [*hardened, *read-only]
+    build:
+      context: ../..
+      dockerfile: agent/Dockerfile
+    image: it-support-agent:local
+    depends_on: [meshcentral]
+    environment:
+      MESH_URL: http://meshcentral:4430
+      MESH_PUBLIC_URL: https://${DEVICES_HOST:?set DEVICES_HOST in .env}
+      MESH_USER: ${MESH_BOT_USER:-support-bot}
+      MESH_PASS: ${MESH_BOT_PASSWORD}
+      MESH_SCREEN_USER: ${MESH_SCREEN_USER:-support-screen}
+      MESH_SCREEN_PASS: ${MESH_SCREEN_PASSWORD}
+      PANEL_URL: https://${PANEL_HOST:?set PANEL_HOST in .env}
+      PANEL_PROXY_SIGNATURE_KEY: ${PROXY_SIGNATURE_KEY:?set PROXY_SIGNATURE_KEY in .env}
+      PANEL_ADMINS: ${PANEL_ADMINS:-}
+      PANEL_COMPANY_NAME: ${COMPANY_NAME:-}
+      SUPPORT_COMPANY_NAME: ${COMPANY_NAME:-}
+      SUPPORT_COMPANY_LEGAL_NAME: ${COMPANY_LEGAL_NAME:-}
+      PANEL_LOCALE: ${LOCALE:-en}
+      SUPPORT_LOCALE: ${LOCALE:-en}
+      SUPPORT_TIMEZONE: ${TIMEZONE:-UTC}
+      PANEL_CURRENCY: ${CURRENCY:-}
+      ASSET_TAG_PREFIX: ${ASSET_TAG_PREFIX:-IT}
+      GUARD_NAME: ${GUARD_NAME:-}
+      AI_RUNS_COMMANDS: ${AI_RUNS_COMMANDS:-false}
+      ANDROID_APP_ID: ${ANDROID_APP_ID:-}
+      ANDROID_SIGNING_CERT_SHA256: ${ANDROID_SIGNING_CERT_SHA256:-}
+      SUPPORT_OPERATORS: ${SUPPORT_OPERATORS:-}
+      SUPPORT_REQUESTERS: ${SUPPORT_REQUESTERS:-}
+      SLACK_BOT_TOKEN: ${SLACK_BOT_TOKEN:-}
+      SLACK_APP_TOKEN: ${SLACK_APP_TOKEN:-}
+      AI_GATEWAY_API_KEY: ${AI_GATEWAY_API_KEY:-}
+      DATA_DIR: /data
+      PANEL_DB: /data/panel.db
+    volumes:
+      - agent-data:/data
+    networks: [internal]
+    restart: unless-stopped
+
+  oauth2-proxy:
+    <<: [*hardened, *read-only]
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.5@sha256:8498b0d0ef0a7b29686414000a08aee467f02d0299c9ed1e006a8f33fc017916
+    command:
+      - --http-address=0.0.0.0:4180
+      - --upstream=http://agent:8080/
+      - --redirect-url=https://${PANEL_HOST}/oauth2/callback
+      - --authenticated-emails-file=/etc/it-support/operators.txt
+      - --approval-prompt=auto
+      - --skip-auth-route=GET=^/healthz$
+      - --skip-auth-route=GET=^/app/it-support\.apk$
+      - --skip-auth-route=GET=^/install/[0-9a-f-]{36}/[a-z0-9-]{1,16}$
+      - --skip-auth-route=GET=^/guard/v1/
+      - --skip-auth-route=POST=^/guard/v1/
+      - --skip-auth-route=POST=^/android/v1/enroll$
+      - --cookie-name=_it_support
+      - --cookie-secure=true
+      - --cookie-samesite=lax
+      - --cookie-expire=12h
+      - --session-cookie-minimal=true
+      - --pass-user-headers=true
+      - --silence-ping-logging=true
+    environment:
+      OAUTH2_PROXY_PROVIDER: ${LOGIN_PROVIDER:-google}
+      OAUTH2_PROXY_OIDC_ISSUER_URL: ${LOGIN_OIDC_ISSUER_URL:-}
+      OAUTH2_PROXY_CLIENT_ID: ${LOGIN_CLIENT_ID:?set LOGIN_CLIENT_ID in .env}
+      OAUTH2_PROXY_CLIENT_SECRET: ${LOGIN_CLIENT_SECRET:?set LOGIN_CLIENT_SECRET in .env}
+      OAUTH2_PROXY_COOKIE_SECRET: ${COOKIE_SECRET:?set COOKIE_SECRET in .env}
+      OAUTH2_PROXY_SIGNATURE_KEY: ${PROXY_SIGNATURE_KEY}
+    configs:
+      - source: operators
+        target: /etc/it-support/operators.txt
+    networks: [internal]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.10.2-alpine
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    environment:
+      PANEL_HOST: ${PANEL_HOST}
+      DEVICES_HOST: ${DEVICES_HOST}
+    ports:
+      - 80:80
+      - 443:443
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      internal:
+        ipv4_address: 172.31.250.10
+        aliases:
+          - ${PANEL_HOST}
+          - ${DEVICES_HOST}
+    restart: unless-stopped
+
+configs:
+  meshcentral:
+    content: |
+      {
+        "settings": {
+          "cert": "${DEVICES_HOST}",
+          "port": 4430,
+          "aliasPort": 443,
+          "agentPort": 4431,
+          "agentAliasPort": 443,
+          "redirPort": 0,
+          "mpsPort": 0,
+          "tlsOffload": "172.31.250.0/24,127.0.0.1",
+          "WANonly": true,
+          "selfUpdate": false,
+          "agentPing": 60,
+          "browserPing": 60,
+          "CookieEncoding": "hex",
+          "StrictTransportSecurity": true,
+          "maxInvalidLogin": { "time": 10, "count": 10, "coolofftime": 30 }
+        },
+        "domains": {
+          "": {
+            "title": "IT Support",
+            "newAccounts": false,
+            "certUrl": "https://${DEVICES_HOST}/",
+            "passwordRequirements": { "min": 16, "force2factor": true }
+          }
+        }
+      }
+  operators:
+    file: ${OPERATORS_FILE:-./operators.txt}
+
+volumes:
+  meshcentral-data:
+  agent-data:
+  caddy-data:
+  caddy-config:
+
+networks:
+  internal:
+    ipam:
+      config:
+        - subnet: 172.31.250.0/24

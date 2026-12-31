@@ -1,0 +1,16 @@
+**/node_modules
+**/.scratch
+**/*.log
+.git
+.github
+**/.env
+**/.env.*
+.invite
+.invite-page.html
+.agent-url
+.meshid
+android
+assets
+meshcentral
+meshcentral-server
+panel/dist

@@ -1,0 +1,96 @@
+diff --git a/app/src/main/java/com/meshcentral/agent/MainActivity.kt b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+index 1434458..d86b655 100644
+--- a/app/src/main/java/com/meshcentral/agent/MainActivity.kt
++++ b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+@@ -33,7 +33,6 @@ import android.view.Menu
+ import android.view.MenuItem
+ import android.widget.EditText
+ import android.widget.Toast
+-import androidx.activity.result.contract.ActivityResultContracts
+ import androidx.appcompat.app.AppCompatActivity
+ import androidx.core.app.ActivityCompat
+ import androidx.core.content.ContextCompat
+@@ -104,18 +103,19 @@ class MainActivity : AppCompatActivity() {
+     private var pendingConnectionUserInitiated: Boolean? = null
+     private var localNetworkPermissionRequested = false
+ 
+-    private val screenCaptureLauncher = registerForActivityResult(
+-        ActivityResultContracts.StartActivityForResult()
+-    ) { result ->
+-        if (result.resultCode == RESULT_OK) {
+-            startService(ScreenCaptureService.getStartIntent(this, result.resultCode, result.data))
+-            meshAgent?.tunnels?.getOrNull(0)?.sendCtrlResponse(JSONObject().apply {
++    private var screenCaptureRequested = false
++
++    private fun onScreenCaptureResult(resultCode: Int, data: Intent?) {
++        val desktopTunnel = meshAgent?.tunnels?.firstOrNull { it.usage == 2 }
++        if (resultCode == RESULT_OK && desktopTunnel != null) {
++            startService(ScreenCaptureService.getStartIntent(this, resultCode, data))
++            desktopTunnel.sendCtrlResponse(JSONObject().apply {
+                 put("type", "console")
+                 put("msg", null)
+                 put("msgid", 0)
+             })
+         } else {
+-            meshAgent?.tunnels?.getOrNull(0)?.let { tunnel ->
++            desktopTunnel?.let { tunnel ->
+                 tunnel.sendCtrlResponse(JSONObject().apply {
+                     put("type", "console")
+                     put("msg", "denied")
+@@ -126,6 +126,12 @@ class MainActivity : AppCompatActivity() {
+         }
+     }
+ 
++    fun cancelProjectionRequest() {
++        if (!screenCaptureRequested) return
++        screenCaptureRequested = false
++        finishActivity(SCREEN_CAPTURE_REQUEST)
++    }
++
+     override fun onCreate(savedInstanceState: Bundle?) {
+         g_mainActivity = this
+         meshAgent?.attachParent(this)
+@@ -321,6 +327,11 @@ class MainActivity : AppCompatActivity() {
+     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+         println("onActivityResult, requestCode: $requestCode, resultCode: $resultCode, data: ${data.toString()}")
+         super.onActivityResult(requestCode, resultCode, data)
++        if (requestCode == SCREEN_CAPTURE_REQUEST) {
++            screenCaptureRequested = false
++            onScreenCaptureResult(resultCode, data)
++            return
++        }
+ 
+         var pad : PendingActivityData? = null
+         for (b in pendingActivities) { if (b.id == requestCode) { pad = b } }
+@@ -700,7 +711,8 @@ class MainActivity : AppCompatActivity() {
+     fun startProjection() {
+         if ((g_ScreenCaptureService != null) || (meshAgent == null) || (meshAgent!!.state != 3)) return
+         val mProjectionManager = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+-        screenCaptureLauncher.launch(mProjectionManager.createScreenCaptureIntent())
++        screenCaptureRequested = true
++        startActivityForResult(mProjectionManager.createScreenCaptureIntent(), SCREEN_CAPTURE_REQUEST)
+     }
+ 
+     // Stop screen sharing
+@@ -772,6 +784,7 @@ class MainActivity : AppCompatActivity() {
+         private const val AGENT_KEY_ALIAS = "meshcentral-agent-identity"
+         const val REQUEST_ALL_PERMISSIONS = 1
+         const val REQUEST_LOCAL_NETWORK_PERMISSION = 2
++        const val SCREEN_CAPTURE_REQUEST = 23630
+         private const val ONE_DAY_MILLIS = 24L * 60L * 60L * 1000L
+         private const val CERTIFICATE_LIFETIME_MILLIS = 20L * 365L * ONE_DAY_MILLIS
+     }
+diff --git a/app/src/main/java/com/meshcentral/agent/MeshTunnel.kt b/app/src/main/java/com/meshcentral/agent/MeshTunnel.kt
+index bb17626..c7e07ad 100644
+--- a/app/src/main/java/com/meshcentral/agent/MeshTunnel.kt
++++ b/app/src/main/java/com/meshcentral/agent/MeshTunnel.kt
+@@ -161,6 +161,9 @@ class MeshTunnel(parent: MeshAgent, url: String, serverData: JSONObject) : WebSo
+         if ((usage == 2) && (g_ScreenCaptureService != null)) {
+             g_ScreenCaptureService!!.checkNoMoreDesktopTunnels()
+         }
++        if ((usage == 2) && (g_ScreenCaptureService == null) && parent.tunnels.none { it.usage == 2 }) {
++            g_mainActivity?.runOnUiThread { g_mainActivity?.cancelProjectionRequest() }
++        }
+     }
+ 
+     fun sendCtrlResponse(values: JSONObject?) {

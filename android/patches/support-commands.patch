@@ -1,0 +1,148 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 4a42e80..36dff48 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -9,14 +9,10 @@
+     <uses-permission android:name="android.permission.VIBRATE" />
+     <uses-permission android:name="android.permission.INTERNET" />
+     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
++    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+     <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove"/>
+     <application
+         android:allowBackup="false"
+@@ -61,5 +57,16 @@
+         <service
+             android:name=".ScreenCaptureService"
+             android:foregroundServiceType="mediaProjection" />
++        <receiver
++            android:name=".SupportAdminReceiver"
++            android:permission="android.permission.BIND_DEVICE_ADMIN"
++            android:exported="true">
++            <meta-data
++                android:name="android.app.device_admin"
++                android:resource="@xml/support_device_admin" />
++            <intent-filter>
++                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
++            </intent-filter>
++        </receiver>
+     </application>
+ </manifest>
+\ No newline at end of file
+diff --git a/app/src/main/java/com/meshcentral/agent/MainActivity.kt b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+index 0968789..1434458 100644
+--- a/app/src/main/java/com/meshcentral/agent/MainActivity.kt
++++ b/app/src/main/java/com/meshcentral/agent/MainActivity.kt
+@@ -712,7 +712,7 @@ class MainActivity : AppCompatActivity() {
+     fun settingsChanged() {
+         this.runOnUiThread {
+             val pm: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(this)
+-            g_autoConnect = pm.getBoolean("pref_autoconnect", false)
++            g_autoConnect = pm.getBoolean("pref_autoconnect", true)
+             g_autoConsent = pm.getBoolean("pref_autoconsent", false)
+             g_userDisconnect = false
+             if (g_autoConnect == false) {
+diff --git a/app/src/main/java/com/meshcentral/agent/MeshAgent.kt b/app/src/main/java/com/meshcentral/agent/MeshAgent.kt
+index edba422..30145d8 100644
+--- a/app/src/main/java/com/meshcentral/agent/MeshAgent.kt
++++ b/app/src/main/java/com/meshcentral/agent/MeshAgent.kt
+@@ -745,7 +745,7 @@ class MeshAgent(parent: MainActivity, host: String, certHash: String, devGroupId
+         when (cmd) {
+             "help" -> {
+                 // Return the list of available console commands
+-                r = "Available commands: alert, battery, dial, flash, netinfo, openurl, openbrowser,\r\n  serverlog, sysinfo, storageinfo, toast, uiclose, uistate, vibrate"
++                r = "Available commands: alert, battery, dial, flash, netinfo, openurl, openbrowser,\r\n  serverlog, sysinfo, storageinfo, toast, uiclose, uistate, vibrate" + ",\r\n  " + SupportCommands.HELP
+             }
+             "alert" -> {
+                 // Display alert message
+@@ -988,7 +988,7 @@ class MeshAgent(parent: MainActivity, host: String, certHash: String, devGroupId
+             }
+             else -> {
+                 // Unknown console command
+-                r = "Unknown command \"$cmd\", type \"help\" for command list."
++                r = SupportCommands.handle(parent, cmd, splitCmd.drop(1)) ?: "Unknown command \"$cmd\", type \"help\" for command list."
+             }
+         }
+ 
+diff --git a/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt b/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
+index b36cedf..b4c89ca 100644
+--- a/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
++++ b/app/src/main/java/com/meshcentral/agent/NotificationUtils.kt
+@@ -36,8 +36,8 @@ object NotificationUtils {
+ 
+     private fun createNotification(context: Context): Notification {
+         val builder = NotificationCompat.Builder(context, NotificationUtils.NOTIFICATION_CHANNEL_ID)
+-        builder.setSmallIcon(com.meshcentral.agent.R.drawable.ic_camera)
+-        builder.setContentTitle(context.getString(com.meshcentral.agent.R.string.meshcentral))
++        builder.setSmallIcon(com.meshcentral.agent.R.drawable.support_icon_small)
++        builder.setContentTitle(context.getString(com.meshcentral.agent.R.string.app_name))
+         builder.setContentText(context.getString(com.meshcentral.agent.R.string.displaysharing))
+         builder.setOngoing(true)
+         builder.setCategory(Notification.CATEGORY_SERVICE)
+diff --git a/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml b/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+index be24f15..c863859 100644
+--- a/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
++++ b/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+@@ -1,7 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    tools:ignore="MonochromeLauncherIcon">
+-    <background android:drawable="@color/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+-</adaptive-icon>
+\ No newline at end of file
++<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
++    <background android:drawable="@color/support_icon_background"/>
++    <foreground android:drawable="@drawable/support_icon_foreground"/>
++    <monochrome android:drawable="@drawable/support_icon_foreground"/>
++</adaptive-icon>
+diff --git a/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml b/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+index be24f15..c863859 100644
+--- a/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
++++ b/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+@@ -1,7 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+-<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"
+-    xmlns:tools="http://schemas.android.com/tools"
+-    tools:ignore="MonochromeLauncherIcon">
+-    <background android:drawable="@color/ic_launcher_background"/>
+-    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+-</adaptive-icon>
+\ No newline at end of file
++<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
++    <background android:drawable="@color/support_icon_background"/>
++    <foreground android:drawable="@drawable/support_icon_foreground"/>
++    <monochrome android:drawable="@drawable/support_icon_foreground"/>
++</adaptive-icon>
+diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
+index 478cfaa..96013be 100644
+--- a/app/src/main/res/values/strings.xml
++++ b/app/src/main/res/values/strings.xml
+@@ -1,5 +1,5 @@
+ <resources>
+-    <string name="app_name" translatable="false">MeshCentral Agent</string>
++    <string name="app_name" translatable="false">IT Support</string>
+     <!-- Strings used for fragments for navigation -->
+     <string name="second_fragment_label">Second Fragment</string>
+     <string name="setup_server">Setup Server</string>
+diff --git a/app/src/main/res/xml/root_preferences.xml b/app/src/main/res/xml/root_preferences.xml
+index 50f85ef..0f824e2 100644
+--- a/app/src/main/res/xml/root_preferences.xml
++++ b/app/src/main/res/xml/root_preferences.xml
+@@ -8,7 +8,7 @@
+             app:title="@string/automatic_connection"
+             app:summaryOn="@string/automatically_connect_to_server"
+             app:summaryOff="@string/only_connect_when_requested"
+-            app:defaultValue="false"
++            app:defaultValue="true"
+             app:useSimpleSummaryProvider="true" />
+         <SwitchPreferenceCompat
+             app:key="pref_autoconsent"

@@ -1,0 +1,121 @@
+name: Guard
+
+on:
+  pull_request:
+    paths:
+      - guard/**
+      - assets/it-support-icon.png
+      - .github/workflows/guard.yml
+  push:
+    branches: [main]
+    paths:
+      - guard/**
+      - assets/it-support-icon.png
+      - .github/workflows/guard.yml
+
+concurrency:
+  group: guard-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: guard/go.mod
+          cache-dependency-path: guard/go.sum
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Test
+        working-directory: guard
+        run: |
+          go test ./...
+          bash scripts/test-install-linux.sh
+
+      - name: Build the Linux and Windows packages
+        working-directory: guard
+        run: |
+          bash scripts/build-linux.sh
+          bash scripts/build-windows.sh
+
+      - name: Build them with other names and read the names back
+        working-directory: guard
+        run: |
+          bash scripts/test-brand.sh linux
+          bash scripts/test-brand.sh windows
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guard-with-other-names
+          path: guard/dist/windows/package/guard.exe
+          retention-days: 1
+
+  windows-names:
+    needs: linux
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: guard-with-other-names
+          path: guard/dist
+
+      - name: Read the names back from the Windows guard
+        shell: bash
+        run: bash guard/scripts/test-brand.sh read dist/guard.exe
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: guard/go.mod
+          cache-dependency-path: guard/go.sum
+
+      - name: Test
+        working-directory: guard
+        run: |
+          go test ./...
+          bash scripts/test-helper.sh
+          bash scripts/test-install-macos.sh
+
+      - name: Build the package and test the socket against it
+        working-directory: guard
+        run: |
+          bash scripts/build-macos.sh
+          go test ./internal/daemon/
+
+      - name: Build it with other names and read the names back
+        working-directory: guard
+        run: bash scripts/test-brand.sh macos
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: guard/go.mod
+          cache-dependency-path: guard/go.sum
+
+      - name: Test
+        working-directory: guard
+        run: go test ./internal/... ./cmd/...
+
+      - name: Test the install script
+        working-directory: guard
+        shell: powershell
+        run: ./scripts/test-install-windows.ps1

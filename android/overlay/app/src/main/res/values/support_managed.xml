@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="managed_organization" translatable="false">Your organization</string>
+    <string name="managed_short_support">This phone belongs to your organization. To change that, talk to IT support.</string>
+    <string name="managed_long_support">This phone belongs to your organization and IT support looks after it. Nobody sees your screen without your ok, every time. To remove the app or hand the phone back, talk to IT support.</string>
+    <string name="screen_consent_title">Share your screen?</string>
+    <string name="screen_consent_message">IT support wants to see this phone\'s screen now. It only sees, it does not touch anything. You can stop at any time from the notice at the top of the screen.</string>
+    <string name="screen_consent_allow">Allow</string>
+    <string name="screen_consent_refuse">Refuse</string>
+    <string name="pairing_code_checking">Checking the enrollment…</string>
+    <string name="pairing_code_refused">This enrollment expired or was already used. Ask IT support for a new one.</string>
+    <string name="pairing_code_offline">Could not reach IT support. Check the internet and try again.</string>
+</resources>

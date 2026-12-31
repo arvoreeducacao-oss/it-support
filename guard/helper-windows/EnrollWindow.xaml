@@ -1,0 +1,13 @@
+<Window x:Class="Guard.Helper.EnrollWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Width="440"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="Manual"
+        ShowInTaskbar="True">
+  <StackPanel Margin="24,12,24,24">
+    <TextBlock x:Name="Heading" Style="{DynamicResource SubtitleTextBlockStyle}" TextWrapping="Wrap" />
+    <TextBlock x:Name="Body" Margin="0,8,0,0" TextWrapping="Wrap" />
+  </StackPanel>
+</Window>

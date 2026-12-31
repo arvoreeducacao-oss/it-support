@@ -1,0 +1,23 @@
+message-box.js in this folder comes from the MeshAgent built into MeshCentral 1.3.1
+(the 'message-box' module embedded in the agent binaries, identical in the
+Windows and macOS agents). https://github.com/Ylianst/MeshAgent
+
+Changed: in the macOS part, the four places that ran `su - <user>` and then the
+rest of the command as that user now keep the agent's own shell, and only the
+program that has to reach the person's session (osascript, pbcopy, pbpaste) runs
+through `/bin/launchctl asuser <uid> /usr/bin/sudo -H -u <user>`. On current
+macOS, osascript started through su from the agent's system service cannot reach
+the person's screen, and the agent binary itself crashes when it runs as a
+regular user, so the consent dialog never showed and every screen request waited
+until it timed out. The Windows and Linux parts are unchanged.
+
+Also changed, in the macOS part only: the dialog shows the button "Disconnect"
+as "Desconectar" (the agent's own privacy bar during a remote screen asks for that
+button, with no way to set its label), and the caller still receives "Disconnect"
+when the person clicks it.
+
+The server sends this file to every agent with its core (modules_meshcore), and
+an agent only takes it over its own copy when this file is newer.
+
+MeshAgent is written by Intel Corporation and contributors and is licensed under
+the Apache License, Version 2.0. The full license text is in LICENSE.

@@ -1,0 +1,8 @@
+The remote screen viewer in this folder comes from MeshCentral 1.3.1
+https://github.com/Ylianst/MeshCentral
+
+  agent-desktop-0.0.2.js     public/scripts/agent-desktop-0.0.2.js, unmodified
+  agent-redir-ws-0.1.1.js    public/scripts/agent-redir-ws-0.1.1.js, unmodified
+
+MeshCentral is written by Ylian Saint-Hilaire and contributors and is licensed
+under the Apache License, Version 2.0. The full license text is in LICENSE.

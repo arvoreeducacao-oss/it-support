@@ -1,0 +1,14 @@
+it-support
+Copyright The it-support authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It builds on third-party open-source software, each under its own license:
+
+- MeshCentral (https://github.com/Ylianst/MeshCentral), Apache License 2.0.
+  The server image in meshcentral-server/ installs a pinned release, and
+  panel/public/meshcentral/ carries its remote screen viewer unmodified, with
+  its LICENSE and NOTICE.
+- MeshCentral Android Agent (https://github.com/Ylianst/MeshCentralAndroidAgent),
+  Apache License 2.0. android/build.sh clones a pinned commit and applies the
+  files and patches in android/.
