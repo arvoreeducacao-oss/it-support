@@ -4,9 +4,7 @@
 
 <p align="center"><b>A self-hosted panel where IT looks after every company computer and phone, with an AI that investigates and fixes them.</b></p>
 
-<p align="center">
-  <a href="https://github.com/arvoreeducacao-oss/it-support/releases/download/demo/demo.mp4"><img src="assets/demo-cover.jpg" alt="it-support: every computer and phone, looked after. Watch the 52-second film" width="880"></a>
-</p>
+https://github.com/user-attachments/assets/7ba84564-48b6-4a38-aaff-03dd7ad5f4a3
 
 - **Ask the AI about a device.** It runs checks, writes a command when none fits, and waits for an operator to approve it.
 - **The person says yes first.** With the access guard, remote access stays off until they approve on their own screen.
