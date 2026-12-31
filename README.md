@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/it-support-icon.png" alt="it-support logo" width="96"></p>
+<p align="center"><img src="panel/public/favicon.svg" alt="The it-support logo: an orange dot on a dark square" width="96"></p>
 
 <h1 align="center">it-support</h1>
 
